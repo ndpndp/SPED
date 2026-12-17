@@ -41,6 +41,13 @@ export function settingsView(root) {
 
   root.append(
     h('section.panel',
+      h('h2', 'Bé'),
+      h('label.field', h('span', 'Tên của bé'),
+        h('input.input', { value: s.childName || '', maxlength: 30, placeholder: 'Ví dụ: Nam',
+          oninput: (e) => setSettings({ childName: e.target.value.trim() }) })),
+      h('a.btn', { href: '#/welcome' }, '👋 Xem lại màn hình chào'),
+    ),
+    h('section.panel',
       h('h2', 'Thẻ hình'),
       seg('Cỡ thẻ:', 'cardSize', [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'To']]),
       toggle('Hiện chữ dưới hình', s.showLabels, (v) => setSettings({ showLabels: v }), 'Nên bật để cháu làm quen chữ cùng hình.'),
@@ -66,6 +73,7 @@ export function settingsView(root) {
           const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
           const a = h('a', { href: URL.createObjectURL(blob), download: `aac-lop-em-${new Date().toISOString().slice(0, 10)}.json` });
           document.body.append(a); a.click(); a.remove();
+          setSettings({ lastBackup: Date.now() });
         } }, '⬇ Xuất sao lưu'),
         h('button.btn', { type: 'button', onclick: () => fileIn.click() }, '⬆ Nhập sao lưu'),
         fileIn),
@@ -78,13 +86,8 @@ export function settingsView(root) {
       h('p.muted', 'Xem thêm hình tại ', h('a', { href: 'https://arasaac.org', target: '_blank', rel: 'noopener' }, 'arasaac.org'), '. Thẻ cô tự chụp là của cô.'),
     ),
     h('section.panel',
-      h('h2', 'Mẹo khi cho cháu dùng'),
-      h('ul',
-        h('li', 'Ở chế độ của cháu, giữ nút ⏏ ở góc trên 2 giây để quay lại.'),
-        h('li', 'iPhone/iPad: bật “Truy cập được hướng dẫn” (Guided Access) để khoá cháu trong app.'),
-        h('li', 'Android: dùng “Ghim ứng dụng” (App pinning) cho cùng mục đích.'),
-        h('li', 'Thêm app ra màn hình chính (menu trình duyệt › Thêm vào Màn hình chính) để mở toàn màn hình và dùng khi không có mạng.'),
-      ),
-    ),
+      h('h2', 'Cài app, khoá máy cho bé'),
+      h('p', 'Xem cách cài app ra màn hình chính và khoá máy để bé không thoát ra ngoài.'),
+      h('a.btn', { href: '#/guide?khoa-may' }, '🧭 Mở hướng dẫn')),
   );
 }

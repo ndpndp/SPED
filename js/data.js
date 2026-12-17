@@ -6,6 +6,7 @@ export const CATEGORIES = [
   { id: 'vandong',   name: 'Vận động',     color: '#3fa34d' },
   { id: 'an',        name: 'Ăn uống',      color: '#d9473f' },
   { id: 'sinhhoat',  name: 'Sinh hoạt',    color: '#8e5bc7' },
+  { id: 'nguoithan', name: 'Người thân, nơi chốn', color: '#a0522d' },
   { id: 'camxuc',    name: 'Cảm xúc',      color: '#e05a9a' },
   { id: 'thuoctinh', name: 'Màu, số, vị trí', color: '#1f9e9a' },
   { id: 'rieng',     name: 'Thẻ của cô',   color: '#6b7280' },
@@ -63,6 +64,16 @@ export const BUILTIN_CARDS = [
   img('tam', 'tắm', 'sinhhoat'), img('mang-giay', 'mang giày', 'sinhhoat'), img('ve-nha', 'về nhà', 'sinhhoat'),
   img('ngoi-yen', 'ngồi yên', 'sinhhoat'), img('quan-ao', 'quần áo', 'sinhhoat'),
   img('do-dung-ca-nhan', 'đồ dùng cá nhân', 'sinhhoat'), img('lau-cua-so', 'lau cửa sổ', 'sinhhoat'),
+  // ở nhà
+  img('thuc-day', 'thức dậy', 'sinhhoat'), img('mac-do', 'mặc đồ', 'sinhhoat'), img('an-toi', 'ăn tối', 'sinhhoat'),
+  img('xem-tv', 'xem tivi', 'sinhhoat'), img('di-ngu', 'đi ngủ', 'sinhhoat'),
+
+  // Người thân, nơi chốn (nên thay bằng ảnh chụp người thật trong nhà ở mục Thư viện thẻ)
+  img('nguoi-ba', 'ba', 'nguoithan'), img('nguoi-me', 'mẹ', 'nguoithan'), img('nguoi-ong', 'ông', 'nguoithan'),
+  img('nguoi-ba-gia', 'bà', 'nguoithan'), img('nguoi-anh', 'anh', 'nguoithan'), img('nguoi-chi', 'chị', 'nguoithan'),
+  img('em-be', 'em bé', 'nguoithan'), img('co-giao', 'cô giáo', 'nguoithan'), img('ban-be', 'bạn bè', 'nguoithan'),
+  img('truong-hoc', 'trường học', 'nguoithan'), img('sieu-thi', 'siêu thị', 'nguoithan'),
+  img('cong-vien', 'công viên', 'nguoithan'), img('bac-si', 'bác sĩ', 'nguoithan'),
 
   // Cảm xúc
   img('vui', 'vui', 'camxuc'), img('buon', 'buồn', 'camxuc'), img('gian', 'giận', 'camxuc'), img('so', 'sợ', 'camxuc'),
@@ -83,9 +94,9 @@ export const BUILTIN_CARDS = [
 // Bộ mặc định cho từng công cụ khi mở lần đầu
 export const DEFAULTS = {
   choice: { ids: ['xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi'], blank: false, shuffle: true },
-  firstThen: { first: 'an-trua', then: 'xich-du' },
+  firstThen: { first: 'tam', then: 'xem-tv' },
   schedule: {
-    ids: ['den-lop', 'chao-co', 'hoc-chu', 'ra-choi', 'rua-tay', 'an-trua', 'ngu-trua', 've-nha'],
+    ids: ['thuc-day', 've-sinh', 'danh-rang', 'mac-do', 'an-sang', 'den-lop', 've-nha', 'tam', 'an-toi', 'xem-tv', 'di-ngu'],
     orient: 'doc', done: [], cancelled: [],
   },
   sentence: {

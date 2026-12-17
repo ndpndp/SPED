@@ -30,8 +30,8 @@ export function cardListEditor({ ids, onChange, max = 99, title = 'Chọn thẻ'
 }
 
 export function tipBox(title, lines) {
-  return h('details.tips',
-    h('summary', '💡 ', title),
+  return h('details.tips', { open: true },
+    h('summary', '💡 ', title === 'Mẹo từ sổ tay' ? 'Cách dùng (theo sổ tay)' : title),
     h('ul', lines.map((l) => h('li', l))));
 }
 

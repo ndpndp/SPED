@@ -129,8 +129,15 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
 
 // ---------- Chế độ cho cháu ----------
 // Ẩn thanh điều khiển, giữ nút góc 2 giây mới thoát (tránh cháu bấm nhầm).
+// Nút Quay lại / vuốt quay lại của máy không thoát được: mỗi lần bị lùi, thêm lại một bước lịch sử.
+function stayInChildMode() {
+  if (document.body.classList.contains('child')) history.pushState({ aac: 'child' }, '', location.href);
+}
+
 export function enterChildMode(exitTo) {
   document.body.classList.add('child');
+  history.pushState({ aac: 'child' }, '', location.href);
+  window.addEventListener('popstate', stayInChildMode);
   const el = document.documentElement;
   el.requestFullscreen?.().catch(() => {});
   const ring = h('span.hold-ring');
@@ -149,6 +156,7 @@ export function enterChildMode(exitTo) {
   return btn;
 }
 export function leaveChildMode() {
+  window.removeEventListener('popstate', stayInChildMode);
   document.body.classList.remove('child');
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
 }

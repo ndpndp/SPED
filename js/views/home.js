@@ -1,4 +1,6 @@
 import { h } from '../ui.js';
+import { getSettings, hasOwnData } from '../store.js';
+import { isIOS, isInstalled } from '../install.js';
 
 const TOOLS = [
   { href: '#/choice', icon: '👆', name: 'Bảng lựa chọn', desc: 'Cháu chỉ vào thứ mình muốn trong 2–6 hình.' },
@@ -8,6 +10,7 @@ const TOOLS = [
   { href: '#/ald', icon: '🗣️', name: 'Bảng từ giao tiếp', desc: 'Các từ chính: muốn, nữa, giúp, không, xong…' },
 ];
 const TEACHER = [
+  { href: '#/guide', icon: '🧭', name: 'Hướng dẫn', desc: 'Chọn công cụ hợp với bé, cài app, khoá máy.' },
   { href: '#/library', icon: '🖼️', name: 'Thư viện thẻ', desc: 'Thêm ảnh chụp, đổi tên, ghi âm giọng cô.' },
   { href: '#/print', icon: '🖨️', name: 'In thẻ', desc: 'In thẻ 3–7 cm để ép nhựa, dán velcro.' },
   { href: '#/settings', icon: '⚙️', name: 'Cài đặt', desc: 'Giọng đọc, cỡ thẻ, sao lưu sang máy khác.' },
@@ -17,7 +20,17 @@ export function homeView(root) {
   const tile = (t) => h('a.tile', { href: t.href },
     h('span.tile-icon', t.icon),
     h('span.tile-text', h('strong', t.name), h('span', t.desc)));
-  root.append(
+  const s = getSettings();
+  const DAY = 86400000;
+  const needBackup = hasOwnData() && Date.now() - (s.lastBackup || 0) > 14 * DAY;
+  root.append(...[
+    isIOS && !isInstalled() && h('a.banner.warn-banner', { href: '#/guide?cai-dat' },
+      h('b', '📲 Nên cài app ra màn hình chính trước khi tạo thẻ.'),
+      h('span', 'Trên iPhone/iPad, thẻ tạo trong Safari không chuyển sang app đã cài và có thể bị xoá nếu lâu không mở. Bấm để xem cách cài.')),
+    needBackup && h('a.banner', { href: '#/settings' },
+      h('b', '💾 ', s.lastBackup ? 'Đã hơn 2 tuần chưa sao lưu.' : 'Chưa sao lưu lần nào.'),
+      h('span', 'Thẻ tự tạo và giọng ghi âm chỉ nằm trên máy này. Bấm để xuất tệp sao lưu.')),
+    s.childName && h('p.child-name', '🧒 Bảng của bé ', h('b', s.childName)),
     h('p.lead', 'Chọn công cụ, cô chuẩn bị thẻ rồi bấm ', h('b', '“Cho cháu dùng”'), '.'),
     h('div.tiles', TOOLS.map(tile)),
     h('h2.section', 'Dành cho cô'),
@@ -25,5 +38,5 @@ export function homeView(root) {
     h('p.foot', 'Dựa theo sổ tay “AAC cho lớp học” (nhóm PAAC, 2014). Dữ liệu chỉ lưu trên máy này.'),
     h('p.foot.credit', 'Hình: Sergio Palao, ', h('a', { href: 'https://arasaac.org', target: '_blank', rel: 'noopener' }, 'ARASAAC'),
       ' (Chính phủ Aragón), giấy phép ', h('a', { href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi', target: '_blank', rel: 'noopener' }, 'CC BY-NC-SA'), '.'),
-  );
+  ].filter(Boolean));
 }

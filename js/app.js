@@ -1,5 +1,8 @@
 import { h, leaveChildMode } from './ui.js';
-import { applySettingsToDom, loadLocalData } from './store.js';
+import { applySettingsToDom, loadLocalData, getSettings } from './store.js';
+import { askPersistentStorage } from './install.js';
+import { welcomeView } from './views/welcome.js';
+import { guideView } from './views/guide.js';
 import { stop } from './speech.js';
 import { homeView } from './views/home.js';
 import { choiceSetup, choicePlay } from './views/choice.js';
@@ -25,6 +28,8 @@ const ROUTES = {
   'library': { title: 'Thư viện thẻ', view: libraryView },
   'print': { title: 'In thẻ', view: printView },
   'settings': { title: 'Cài đặt', view: settingsView },
+  'guide': { title: 'Hướng dẫn', view: guideView },
+  'welcome': { title: 'Chào mừng', view: welcomeView, bare: true },
 };
 
 const header = document.getElementById('topbar');
@@ -33,9 +38,15 @@ const main = document.getElementById('view');
 function render() {
   stop();
   document.querySelectorAll('.modal-back, .chosen-overlay').forEach((m) => m.remove());
-  const path = location.hash.replace(/^#\/?/, '');
+  const path = location.hash.replace(/^#\/?/, '').split('?')[0];
+  // Lần đầu mở app: đi qua màn hình chào
+  if (!getSettings().onboarded && path !== 'welcome' && !ROUTES[path]?.child) {
+    location.replace('#/welcome');
+    return;
+  }
   const route = ROUTES[path] || ROUTES[''];
   if (!route.child) leaveChildMode();
+  header.hidden = !!route.bare;
   header.replaceChildren(...[
     route.home
       ? h('span.brand', h('span.logo', '💬'), 'AAC Lớp Em')
@@ -57,6 +68,7 @@ document.addEventListener('contextmenu', (e) => {
 window.addEventListener('hashchange', render);
 applySettingsToDom();
 loadLocalData().then(render);
+askPersistentStorage();
 
 // Khi chạy thử trên máy (localhost) thì không bật chế độ offline, trừ khi thêm ?sw vào địa chỉ
 const isDev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes('sw');

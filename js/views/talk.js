@@ -12,7 +12,7 @@ export function talkSetup(root, mode) {
   const save = () => setTool(mode, st);
   const isSentence = mode === 'sentence';
 
-  root.append(
+  root.append(...[
     h('p.lead', isSentence
       ? 'Cháu chạm thẻ để ghép thành câu, rồi chạm “Đọc” để app đọc to cả câu.'
       : 'Bảng gồm những từ dùng được trong nhiều tình huống. Cháu (hoặc cô) chạm vào từ để nói.'),
@@ -45,7 +45,7 @@ export function talkSetup(root, mode) {
       'Bắt đầu với 4 từ, tăng dần.',
     ]),
     playBar(`#/${mode}/play`),
-  );
+  ].filter(Boolean));
 }
 
 export function talkPlay(root, mode) {

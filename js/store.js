@@ -13,6 +13,9 @@ export const SETTING_DEFAULTS = {
   rate: 0.85,
   voiceURI: '',
   preferRecording: true,
+  childName: '',
+  onboarded: false,
+  lastBackup: 0,       // lần xuất sao lưu gần nhất (ms)
 };
 
 export function getSettings() {
@@ -70,6 +73,8 @@ export function catById(id) {
   return CATEGORIES.find((c) => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
 }
 export function hasAudio(id) { return audioIds.has(id); }
+// Máy có thẻ tự tạo / giọng ghi âm (thứ sẽ mất nếu không sao lưu)
+export function hasOwnData() { return customCards.length > 0 || audioIds.size > 0; }
 
 // ---------- IndexedDB ----------
 let dbp;
