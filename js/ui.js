@@ -1,0 +1,156 @@
+import { CATEGORIES } from './data.js';
+import { allCards, cardById, catById, hasAudio } from './store.js';
+
+// Tạo phần tử: h('div.cls', {attrs}, ...children)
+export function h(tag, attrs, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  if (attrs && (typeof attrs !== 'object' || attrs instanceof Node || Array.isArray(attrs))) {
+    kids.unshift(attrs); attrs = null;
+  }
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'style' && typeof v === 'object') {
+      for (const [sk, sv] of Object.entries(v)) {
+        if (sk.startsWith('--')) el.style.setProperty(sk, sv); else el.style[sk] = sv;
+      }
+    }
+    else if (k === 'class') el.className += ' ' + v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false) continue;
+    el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+
+// Hình bên trong thẻ
+export function cardFace(c) {
+  if (!c) return h('div.face.face-text', '?');
+  if (c.blank) return h('div.face');
+  if (c.img) return h('img.face', { src: c.img, alt: '', draggable: 'false', loading: 'lazy' });
+  if (c.swatch) return h('div.face.face-swatch', { style: { background: c.swatch } });
+  if (c.text) return h('div.face.face-text', c.text);
+  if (c.emoji) return h('div.face.face-emoji', { 'data-len': [...c.emoji].length > 2 ? 'long' : null }, c.emoji);
+  return h('div.face');
+}
+
+// Thẻ hình hoàn chỉnh (viền theo màu nhóm + chữ dưới hình)
+export function cardEl(idOrCard, opts = {}) {
+  const c = typeof idOrCard === 'string' ? cardById(idOrCard) : idOrCard;
+  const color = c?.blank ? '#d6d3cc' : catById(c?.cat).color;
+  return h(opts.tag || 'button.card', {
+    class: opts.class, type: 'button', style: { '--cat': color },
+    'data-id': c?.id, 'aria-label': c?.label || 'thẻ trắng', onclick: opts.onclick,
+  },
+    cardFace(c),
+    c?.blank ? h('span.label', ' ') : h('span.label', c?.label ?? '(đã xoá)'),
+    opts.badge,
+  );
+}
+
+export function toast(msg, ms = 2200) {
+  const t = h('div.toast', msg);
+  document.body.append(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, ms);
+}
+
+export function modal(content, { onClose } = {}) {
+  const back = h('div.modal-back');
+  const box = h('div.modal', { role: 'dialog' }, content);
+  back.append(box);
+  const close = () => { back.remove(); onClose?.(); };
+  back.addEventListener('click', (e) => { if (e.target === back) close(); });
+  document.body.append(back);
+  return { close, box };
+}
+
+export function confirmBox(text, okText = 'Đồng ý') {
+  return new Promise((resolve) => {
+    const m = modal(h('div.confirm',
+      h('p', text),
+      h('div.row.end',
+        h('button.btn', { onclick: () => { m.close(); resolve(false); } }, 'Thôi'),
+        h('button.btn.primary', { onclick: () => { m.close(); resolve(true); } }, okText)),
+    ), { onClose: () => resolve(false) });
+  });
+}
+
+// Bảng chọn thẻ cho cô. multi: chọn nhiều, theo thứ tự bấm.
+export function pickCards({ selected = [], multi = true, max = 99, title = 'Chọn thẻ' } = {}) {
+  return new Promise((resolve) => {
+    let chosen = [...selected];
+    let cat = 'all';
+    let q = '';
+    const grid = h('div.grid.pick-grid');
+    const count = h('span');
+    const search = h('input.search', { type: 'search', placeholder: 'Tìm thẻ…', oninput: (e) => { q = e.target.value.trim().toLowerCase(); draw(); } });
+    const chips = h('div.chips',
+      [{ id: 'all', name: 'Tất cả', color: '#444' }, ...CATEGORIES].map((c) =>
+        h('button.chip', { type: 'button', 'data-cat': c.id, style: { '--cat': c.color }, onclick: () => { cat = c.id; draw(); } }, c.name)));
+
+    function draw() {
+      chips.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
+      const list = allCards().filter((c) => (cat === 'all' || c.cat === cat) && (!q || c.label.toLowerCase().includes(q)));
+      grid.replaceChildren(...list.map((c) => {
+        const idx = chosen.indexOf(c.id);
+        return cardEl(c, {
+          class: idx >= 0 ? 'picked' : '',
+          badge: idx >= 0 ? h('span.badge', multi ? idx + 1 : '✓') : null,
+          onclick: () => {
+            if (!multi) { done([c.id]); return; }
+            if (idx >= 0) chosen.splice(idx, 1);
+            else if (chosen.length < max) chosen.push(c.id);
+            else toast(`Tối đa ${max} thẻ`);
+            draw();
+          },
+        });
+      }));
+      if (!list.length) grid.append(h('p.muted', 'Không có thẻ nào.'));
+      count.textContent = multi ? `Xong (${chosen.length})` : '';
+    }
+    const done = (val) => { m.close(); resolve(val); };
+    const m = modal(h('div.picker',
+      h('div.picker-head',
+        h('h2', title),
+        h('button.btn.ghost', { onclick: () => done(null) }, 'Huỷ'),
+        multi && h('button.btn.primary', { onclick: () => done(chosen) }, count)),
+      h('div.picker-tools', search, chips),
+      grid,
+    ), { onClose: () => resolve(null) });
+    m.box.classList.add('full');
+    draw();
+  });
+}
+
+// ---------- Chế độ cho cháu ----------
+// Ẩn thanh điều khiển, giữ nút góc 2 giây mới thoát (tránh cháu bấm nhầm).
+export function enterChildMode(exitTo) {
+  document.body.classList.add('child');
+  const el = document.documentElement;
+  el.requestFullscreen?.().catch(() => {});
+  const ring = h('span.hold-ring');
+  let timer;
+  const btn = h('button.hold-exit', {
+    type: 'button', 'aria-label': 'Giữ 2 giây để thoát',
+    onpointerdown: (e) => {
+      e.preventDefault();
+      btn.classList.add('holding');
+      timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, 2000);
+    },
+    onpointerup: cancel, onpointerleave: cancel, onpointercancel: cancel,
+    oncontextmenu: (e) => e.preventDefault(),
+  }, ring, '⏏');
+  function cancel() { clearTimeout(timer); btn.classList.remove('holding'); }
+  return btn;
+}
+export function leaveChildMode() {
+  document.body.classList.remove('child');
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+}
+
+export const audioBadge = (id) => (hasAudio(id) ? h('span.mic', { title: 'Có giọng cô' }, '🎙') : null);

@@ -1,0 +1,81 @@
+# AAC Lớp Em
+
+Web app thẻ hình giao tiếp (AAC) cho lớp giáo dục đặc biệt, làm theo sổ tay **“AAC cho lớp học”** (nhóm PAAC, 2014) và bộ thẻ PECS của lớp.
+
+Chạy trên điện thoại, máy tính bảng và máy tính. Là trang web tĩnh, không cần máy chủ, dùng được khi không có mạng sau lần mở đầu tiên.
+
+## Có gì trong app
+
+| Công cụ | Dùng để |
+|---|---|
+| Bảng lựa chọn | Cháu chọn 1 trong 2–6 hình; có hình trắng, tự đổi chỗ hình |
+| Đầu tiên – Sau đó | Việc cần làm trước → việc cháu thích |
+| Thời gian biểu | Hoạt động trong ngày, đánh dấu xong, che hoạt động bị huỷ bằng biểu tượng “không” |
+| Thanh câu “Tôi muốn” | Ghép thẻ thành câu, đọc to và tô sáng từng thẻ (PECS giai đoạn IV, mở rộng màu/số/“và”) |
+| Bảng từ giao tiếp (ALD) | Các từ chính: muốn, nữa, giúp, không, khác, xong… |
+| Thư viện thẻ | Chụp ảnh đồ vật thật làm thẻ, đổi tên, ẩn thẻ, **ghi âm giọng cô** |
+| In thẻ | In thẻ 3/4/5/7 cm để ép nhựa, dán velcro |
+| Cài đặt | Cỡ thẻ, chữ in hoa, giọng đọc, sao lưu/chuyển sang máy khác |
+
+**Chế độ của cháu:** khi bấm “Cho cháu dùng”, thanh điều khiển ẩn đi. Muốn thoát, **giữ nút ⏏ ở góc trên bên phải 2 giây**.
+
+## Dữ liệu và quyền riêng tư
+
+Mọi thứ cô tạo ra (ảnh, giọng ghi âm, các bảng) chỉ lưu trong trình duyệt của máy đó, không gửi lên mạng. Muốn chuyển sang máy khác thì vào **Cài đặt › Xuất sao lưu**, rồi nhập tệp đó ở máy kia.
+
+## Chạy thử trên máy
+
+```powershell
+python tools/dev-server.py
+```
+
+Sau đó mở http://127.0.0.1:5173. Khi chạy trên `localhost`, chế độ offline tắt để luôn thấy code mới. Thêm `?sw` vào địa chỉ nếu muốn thử chế độ offline.
+
+**Thử trên điện thoại (cùng mạng wifi):**
+
+```powershell
+python tools/dev-server.py --lan
+```
+
+Mở trên điện thoại địa chỉ `http://192.168.x.x:5173` mà lệnh in ra. Cách này thử được giao diện, chạm, giọng đọc của máy và chụp ảnh. **Ghi âm và chế độ offline không chạy** vì trình duyệt chỉ cho phép hai việc này trên địa chỉ `https://` hoặc `localhost`; hãy thử chúng sau khi đưa lên GitHub Pages.
+
+## Đưa lên GitHub Pages
+
+1. Tạo một repository mới trên GitHub (ví dụ `aac-lop-em`).
+2. Đẩy code lên:
+   ```powershell
+   git remote add origin https://github.com/<tên-tài-khoản>/aac-lop-em.git
+   git push -u origin main
+   ```
+3. Trên GitHub: **Settings › Pages › Source: Deploy from a branch › Branch: `main` / `(root)`** › Save.
+4. Vài phút sau, app có ở `https://<tên-tài-khoản>.github.io/aac-lop-em/`.
+
+**Mỗi lần sửa code**, trước khi đẩy lên, chạy `python tools/build-sw.py`. Lệnh này cập nhật danh sách tệp cho chế độ offline và đổi số phiên bản, để máy của cô tự tải bản mới.
+
+## Cài lên màn hình chính
+
+Mở trang bằng Chrome (Android) hoặc Safari (iPhone/iPad) › menu › **Thêm vào Màn hình chính**. App sẽ mở toàn màn hình như một ứng dụng.
+
+Để khoá cháu trong app: iPhone/iPad dùng **Truy cập được hướng dẫn** (Guided Access); Android dùng **Ghim ứng dụng**.
+
+## Nguồn hình
+
+- `img/cards/*.webp`: ký hiệu **ARASAAC**, tác giả Sergio Palao, thuộc sở hữu của Chính phủ Aragón (Tây Ban Nha), giấy phép [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi). Hình đã được thu nhỏ và đổi sang WebP. Được dùng và in miễn phí, cần ghi nguồn, **không dùng để bán**. Danh sách mã hình của từng thẻ nằm ở [img/cards/NGUON-HINH.md](img/cards/NGUON-HINH.md).
+- Thẻ màu, số và chữ "và" do app tự vẽ.
+- Thư mục `Doc/` (tài liệu gốc) không đưa lên GitHub.
+
+## Cấu trúc
+
+```
+index.html, css/app.css, manifest.webmanifest, sw.js
+js/app.js        – điều hướng giữa các màn hình
+js/data.js       – danh sách thẻ có sẵn, nhóm màu, bảng mặc định
+js/store.js      – lưu trữ trên máy (localStorage + IndexedDB), sao lưu
+js/speech.js     – đọc to (giọng ghi âm hoặc giọng tiếng Việt của máy)
+js/ui.js         – thẻ hình, hộp chọn thẻ, chế độ của cháu
+js/views/*.js    – từng màn hình
+```
+
+## Dự kiến giai đoạn 2
+
+Chuỗi hoạt động (ví dụ rửa tay) có phần thưởng, lịch tháng, câu chuyện xã hội, trò chơi khái niệm (trên/dưới, to/nhỏ), hồ sơ từng cháu và theo dõi giai đoạn PECS.

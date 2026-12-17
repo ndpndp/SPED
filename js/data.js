@@ -1,0 +1,99 @@
+// Danh mục thẻ có sẵn. Mỗi nhóm có một màu riêng (mã màu giúp cô tìm thẻ nhanh).
+export const CATEGORIES = [
+  { id: 'tu',        name: 'Từ giao tiếp', color: '#f2b705' },
+  { id: 'hoc',       name: 'Học tập',      color: '#3d7dd8' },
+  { id: 'choi',      name: 'Đồ chơi',      color: '#f08a24' },
+  { id: 'vandong',   name: 'Vận động',     color: '#3fa34d' },
+  { id: 'an',        name: 'Ăn uống',      color: '#d9473f' },
+  { id: 'sinhhoat',  name: 'Sinh hoạt',    color: '#8e5bc7' },
+  { id: 'camxuc',    name: 'Cảm xúc',      color: '#e05a9a' },
+  { id: 'thuoctinh', name: 'Màu, số, vị trí', color: '#1f9e9a' },
+  { id: 'rieng',     name: 'Thẻ của cô',   color: '#6b7280' },
+];
+
+const img = (id, label, cat) => ({ id, label, cat, img: `img/cards/${id}.webp` });
+const emo = (id, label, cat, emoji) => ({ id, label, cat, emoji });
+const sw = (id, label, color) => ({ id, label, cat: 'thuoctinh', swatch: color });
+const txt = (id, label, text, cat = 'thuoctinh') => ({ id, label, cat, text });
+
+export const BUILTIN_CARDS = [
+  // Từ giao tiếp (bảng ALD, thanh câu)
+  img('toi-muon', 'tôi muốn', 'tu'), img('toi-co', 'tôi có', 'tu'), img('toi-thay', 'tôi thấy', 'tu'),
+  img('toi', 'tôi', 'tu'), img('muon', 'muốn', 'tu'), img('nua', 'nữa', 'tu'), img('giup', 'giúp', 'tu'),
+  img('khong', 'không', 'tu'), img('co', 'có', 'tu'), img('thich', 'thích', 'tu'), img('khac', 'cái khác', 'tu'),
+  img('xong', 'xong', 'tu'), img('dung', 'dừng', 'tu'), img('doi', 'đợi', 'tu'), img('an', 'ăn', 'tu'),
+  img('uong', 'uống', 'tu'), img('nhai', 'nhai', 'tu'), img('ngon', 'ngon', 'tu'), img('di', 'đi', 'tu'),
+  img('choi-tu', 'chơi', 'tu'), img('cai-gi', 'cái gì?', 'tu'), img('cua-toi', 'của tôi', 'tu'),
+  txt('va', 'và', 'và', 'tu'),
+
+  // Học tập
+  img('to-mau', 'tô màu', 'hoc'), img('ve', 'vẽ', 'hoc'), img('cat-giay', 'cắt giấy', 'hoc'),
+  img('phan-loai', 'phân loại', 'hoc'), img('viet', 'viết', 'hoc'), img('doc-sach', 'đọc sách', 'hoc'),
+  img('hoc-toan', 'học toán', 'hoc'), img('hoc-so', 'học số', 'hoc'), img('hoc-chu', 'học chữ', 'hoc'),
+  img('mau-sac', 'màu sắc', 'hoc'), img('hinh-hoc', 'hình học', 'hoc'), img('doc-truyen', 'đọc truyện', 'hoc'),
+  img('noi-chuyen', 'nói chuyện', 'hoc'), img('nghe-nhac', 'nghe nhạc', 'hoc'), img('ve-mau-nuoc', 'vẽ màu nước', 'hoc'),
+  img('may-theu', 'may thêu', 'hoc'),
+
+  // Đồ chơi
+  img('chong-vong', 'chồng vòng', 'choi'), img('hop-hinh-khoi', 'ghép hình khối', 'choi'), img('lap-rap', 'lắp ráp', 'choi'),
+  img('xo-hat', 'xỏ hạt', 'choi'), img('xep-khoi', 'xếp khối', 'choi'), img('khoi-mau', 'khối màu', 'choi'),
+  img('xep-hinh', 'xếp hình', 'choi'), img('thu-bong', 'thú bông', 'choi'), img('xe-do-choi', 'xe đồ chơi', 'choi'),
+  img('dong-vat', 'con vật', 'choi'), img('thoi-bong-bong', 'thổi bong bóng', 'choi'), img('thoi-coi', 'thổi còi', 'choi'),
+  img('nen', 'thổi nến', 'choi'), img('dat-set', 'đất sét', 'choi'), img('bop-bong', 'bóp quả bóng', 'choi'),
+  img('choi', 'chơi cùng bạn', 'choi'),
+
+  // Vận động
+  img('van-dong', 'vận động', 'vandong'), img('da-bong', 'đá bóng', 'vandong'), img('bong-ro', 'bóng rổ', 'vandong'),
+  img('san-nhun', 'sàn nhún', 'vandong'), img('xich-du', 'xích đu', 'vandong'), img('cau-tuot', 'cầu tuột', 'vandong'),
+  img('leo', 'leo', 'vandong'), img('du-xa', 'đu xà', 'vandong'), img('di-bo', 'đi bộ', 'vandong'),
+  img('dap-xe', 'đạp xe', 'vandong'), img('boi', 'bơi', 'vandong'), img('nhay', 'nhảy', 'vandong'),
+  img('nha-banh', 'nhà banh', 'vandong'), img('cu-let', 'cù lét', 'vandong'),
+
+  // Ăn uống
+  img('an-sang', 'bữa sáng', 'an'), img('banh-ngot', 'bánh', 'an'), img('trai-cay', 'trái cây', 'an'),
+  img('nuoc-uong', 'nước uống', 'an'), img('nau-an', 'nấu ăn', 'an'), img('com', 'cơm', 'an'),
+  img('sua', 'sữa', 'an'), img('banh-mi', 'bánh mì', 'an'), img('chuoi', 'chuối', 'an'),
+  img('keo', 'kẹo', 'an'), img('snack', 'bánh snack', 'an'),
+
+  // Sinh hoạt (thời gian biểu)
+  img('den-lop', 'đến lớp', 'sinhhoat'), img('chao-co', 'chào cô', 'sinhhoat'), img('xep-hang', 'xếp hàng', 'sinhhoat'),
+  img('rua-tay', 'rửa tay', 'sinhhoat'), img('ve-sinh', 'đi vệ sinh', 'sinhhoat'), img('an-trua', 'ăn trưa', 'sinhhoat'),
+  img('an-xe', 'ăn xế', 'sinhhoat'), img('ngu-trua', 'ngủ trưa', 'sinhhoat'), img('ra-choi', 'ra chơi', 'sinhhoat'),
+  img('the-duc', 'thể dục', 'sinhhoat'), img('hat', 'hát', 'sinhhoat'), img('danh-rang', 'đánh răng', 'sinhhoat'),
+  img('tam', 'tắm', 'sinhhoat'), img('mang-giay', 'mang giày', 'sinhhoat'), img('ve-nha', 'về nhà', 'sinhhoat'),
+  img('ngoi-yen', 'ngồi yên', 'sinhhoat'), img('quan-ao', 'quần áo', 'sinhhoat'),
+  img('do-dung-ca-nhan', 'đồ dùng cá nhân', 'sinhhoat'), img('lau-cua-so', 'lau cửa sổ', 'sinhhoat'),
+
+  // Cảm xúc
+  img('vui', 'vui', 'camxuc'), img('buon', 'buồn', 'camxuc'), img('gian', 'giận', 'camxuc'), img('so', 'sợ', 'camxuc'),
+  img('met', 'mệt', 'camxuc'), img('dau', 'đau', 'camxuc'), img('ngac-nhien', 'ngạc nhiên', 'camxuc'),
+  img('buon-ngu', 'buồn ngủ', 'camxuc'),
+
+  // Màu, số, vị trí, tính chất
+  sw('do', 'màu đỏ', '#e53935'), sw('xanh-duong', 'màu xanh dương', '#1e63d8'), sw('xanh-la', 'màu xanh lá', '#2e9e44'),
+  sw('vang', 'màu vàng', '#fbd31b'), sw('cam', 'màu cam', '#fb8c00'), sw('tim', 'màu tím', '#8e24aa'),
+  sw('hong', 'màu hồng', '#f06292'), sw('den', 'màu đen', '#222222'), sw('trang', 'màu trắng', '#ffffff'),
+  txt('so-1', 'một', '1'), txt('so-2', 'hai', '2'), txt('so-3', 'ba', '3'), txt('so-4', 'bốn', '4'), txt('so-5', 'năm', '5'),
+  img('to', 'to', 'thuoctinh'), img('nho', 'nhỏ', 'thuoctinh'),
+  img('tren', 'ở trên', 'thuoctinh'), img('duoi', 'ở dưới', 'thuoctinh'),
+  img('trong', 'ở trong', 'thuoctinh'), img('ngoai', 'ở ngoài', 'thuoctinh'),
+  img('nhieu', 'nhiều', 'thuoctinh'), img('it', 'ít', 'thuoctinh'),
+];
+
+// Bộ mặc định cho từng công cụ khi mở lần đầu
+export const DEFAULTS = {
+  choice: { ids: ['xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi'], blank: false, shuffle: true },
+  firstThen: { first: 'an-trua', then: 'xich-du' },
+  schedule: {
+    ids: ['den-lop', 'chao-co', 'hoc-chu', 'ra-choi', 'rua-tay', 'an-trua', 'ngu-trua', 've-nha'],
+    orient: 'doc', done: [], cancelled: [],
+  },
+  sentence: {
+    starters: ['toi-muon'], autoStarter: true,
+    ids: ['banh-ngot', 'trai-cay', 'nuoc-uong', 'thoi-bong-bong', 'xe-do-choi', 'xep-hinh', 'va', 'do', 'xanh-duong', 'so-2', 'so-3'],
+  },
+  print: { ids: ['toi-muon', 'xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi', 'banh-ngot', 'trai-cay', 'nuoc-uong'], size: 5, labels: true, border: true },
+  ald: {
+    ids: ['toi', 'muon', 'uong', 'an', 'nua', 'thich', 'nhai', 'ngon', 'khong', 'giup', 'khac', 'doi', 'xong', 'cai-gi', 'cua-toi', 'di', 'choi-tu', 'dung'],
+  },
+};

@@ -1,0 +1,90 @@
+import { h, toast, confirmBox } from '../ui.js';
+import { getSettings, setSettings, exportBackup, importBackup, loadLocalData } from '../store.js';
+import { viVoices, onVoicesReady, speakText } from '../speech.js';
+import { toggle } from './common.js';
+
+export function settingsView(root) {
+  const s = getSettings();
+  const voiceBox = h('div.field');
+
+  function drawVoices() {
+    const vs = viVoices();
+    voiceBox.replaceChildren(
+      h('span', 'Giọng đọc của máy'),
+      vs.length
+        ? h('select.input', { onchange: (e) => setSettings({ voiceURI: e.target.value }) },
+          vs.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === s.voiceURI }, v.name)))
+        : h('p.warn', 'Máy này chưa có giọng đọc tiếng Việt. Cô có thể ghi âm giọng mình cho từng thẻ ở “Thư viện thẻ”, hoặc cài giọng tiếng Việt trong cài đặt của máy (Android: Chuyển văn bản thành giọng nói; iPhone/iPad: Trợ năng › Nội dung được đọc › Giọng nói).'),
+    );
+  }
+  onVoicesReady(drawVoices);
+  drawVoices();
+
+  const seg = (label, key, opts) => h('div.seg', h('span', label), ...opts.map(([v, t]) =>
+    h('button.btn', { type: 'button', class: s[key] === v ? 'on' : '', onclick: (e) => {
+      s[key] = v; setSettings({ [key]: v });
+      e.currentTarget.parentNode.querySelectorAll('.btn').forEach((b) => b.classList.toggle('on', b === e.currentTarget));
+    } }, t)));
+
+  const rateOut = h('output', s.rate.toFixed(2));
+  const fileIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (!(await confirmBox('Nhập sao lưu sẽ ghi đè cài đặt và các bảng hiện tại trên máy này. Tiếp tục?', 'Nhập'))) return;
+    try {
+      await importBackup(JSON.parse(await f.text()));
+      await loadLocalData();
+      toast('Đã nhập sao lưu');
+      setTimeout(() => location.reload(), 800);
+    } catch (err) { toast('Không nhập được: ' + err.message, 4000); }
+  } });
+
+  root.append(
+    h('section.panel',
+      h('h2', 'Thẻ hình'),
+      seg('Cỡ thẻ:', 'cardSize', [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'To']]),
+      toggle('Hiện chữ dưới hình', s.showLabels, (v) => setSettings({ showLabels: v }), 'Nên bật để cháu làm quen chữ cùng hình.'),
+      toggle('Chữ in hoa', s.upper, (v) => setSettings({ upper: v })),
+    ),
+    h('section.panel',
+      h('h2', 'Giọng đọc'),
+      toggle('Đọc to khi chạm thẻ', s.speak, (v) => setSettings({ speak: v })),
+      toggle('Ưu tiên giọng cô đã ghi âm', s.preferRecording, (v) => setSettings({ preferRecording: v })),
+      voiceBox,
+      h('label.field', h('span', 'Tốc độ đọc ', rateOut),
+        h('input', { type: 'range', min: 0.5, max: 1.3, step: 0.05, value: s.rate, oninput: (e) => {
+          rateOut.textContent = (+e.target.value).toFixed(2); setSettings({ rate: +e.target.value });
+        } })),
+      h('button.btn', { type: 'button', onclick: () => speakText('Tôi muốn chơi xích đu') }, '▶ Nghe thử'),
+    ),
+    h('section.panel',
+      h('h2', 'Sao lưu / chuyển sang máy khác'),
+      h('p.muted', 'Mọi dữ liệu (thẻ của cô, ảnh, giọng ghi âm, các bảng) chỉ nằm trên máy này. Xuất tệp sao lưu để chuyển sang máy khác hoặc phòng khi xoá dữ liệu trình duyệt.'),
+      h('div.row.wrap',
+        h('button.btn.primary', { type: 'button', onclick: async () => {
+          const data = await exportBackup();
+          const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+          const a = h('a', { href: URL.createObjectURL(blob), download: `aac-lop-em-${new Date().toISOString().slice(0, 10)}.json` });
+          document.body.append(a); a.click(); a.remove();
+        } }, '⬇ Xuất sao lưu'),
+        h('button.btn', { type: 'button', onclick: () => fileIn.click() }, '⬆ Nhập sao lưu'),
+        fileIn),
+    ),
+    h('section.panel',
+      h('h2', 'Nguồn hình'),
+      h('p', 'Các hình thẻ có sẵn là ký hiệu của ', h('b', 'ARASAAC'), ', tác giả Sergio Palao, thuộc sở hữu của Chính phủ Aragón (Tây Ban Nha). Hình được chia sẻ theo giấy phép ',
+        h('a', { href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi', target: '_blank', rel: 'noopener' }, 'Creative Commons BY-NC-SA'),
+        ': được dùng và in miễn phí, cần ghi nguồn, không dùng để bán.'),
+      h('p.muted', 'Xem thêm hình tại ', h('a', { href: 'https://arasaac.org', target: '_blank', rel: 'noopener' }, 'arasaac.org'), '. Thẻ cô tự chụp là của cô.'),
+    ),
+    h('section.panel',
+      h('h2', 'Mẹo khi cho cháu dùng'),
+      h('ul',
+        h('li', 'Ở chế độ của cháu, giữ nút ⏏ ở góc trên 2 giây để quay lại.'),
+        h('li', 'iPhone/iPad: bật “Truy cập được hướng dẫn” (Guided Access) để khoá cháu trong app.'),
+        h('li', 'Android: dùng “Ghim ứng dụng” (App pinning) cho cùng mục đích.'),
+        h('li', 'Thêm app ra màn hình chính (menu trình duyệt › Thêm vào Màn hình chính) để mở toàn màn hình và dùng khi không có mạng.'),
+      ),
+    ),
+  );
+}

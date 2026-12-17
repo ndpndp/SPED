@@ -1,0 +1,65 @@
+import { h, leaveChildMode } from './ui.js';
+import { applySettingsToDom, loadLocalData } from './store.js';
+import { stop } from './speech.js';
+import { homeView } from './views/home.js';
+import { choiceSetup, choicePlay } from './views/choice.js';
+import { firstThenSetup, firstThenPlay } from './views/firstthen.js';
+import { scheduleSetup, schedulePlay } from './views/schedule.js';
+import { talkSetup, talkPlay } from './views/talk.js';
+import { libraryView } from './views/library.js';
+import { printView } from './views/print.js';
+import { settingsView } from './views/settings.js';
+
+const ROUTES = {
+  '': { title: 'AAC Lớp Em', view: homeView, home: true },
+  'choice': { title: 'Bảng lựa chọn', view: choiceSetup },
+  'choice/play': { view: choicePlay, child: true },
+  'first-then': { title: 'Đầu tiên – Sau đó', view: firstThenSetup },
+  'first-then/play': { view: firstThenPlay, child: true },
+  'schedule': { title: 'Thời gian biểu', view: scheduleSetup },
+  'schedule/play': { view: schedulePlay, child: true },
+  'sentence': { title: 'Thanh câu "Tôi muốn"', view: (r) => talkSetup(r, 'sentence') },
+  'sentence/play': { view: (r) => talkPlay(r, 'sentence'), child: true },
+  'ald': { title: 'Bảng từ giao tiếp', view: (r) => talkSetup(r, 'ald') },
+  'ald/play': { view: (r) => talkPlay(r, 'ald'), child: true },
+  'library': { title: 'Thư viện thẻ', view: libraryView },
+  'print': { title: 'In thẻ', view: printView },
+  'settings': { title: 'Cài đặt', view: settingsView },
+};
+
+const header = document.getElementById('topbar');
+const main = document.getElementById('view');
+
+function render() {
+  stop();
+  document.querySelectorAll('.modal-back, .chosen-overlay').forEach((m) => m.remove());
+  const path = location.hash.replace(/^#\/?/, '');
+  const route = ROUTES[path] || ROUTES[''];
+  if (!route.child) leaveChildMode();
+  header.replaceChildren(...[
+    route.home
+      ? h('span.brand', h('span.logo', '💬'), 'AAC Lớp Em')
+      : h('a.back', { href: '#/', 'aria-label': 'Về trang chính' }, '‹ Trang chính'),
+    !route.home && h('h1', route.title || ''),
+  ].filter(Boolean));
+  document.title = (route.title && !route.home ? route.title + ' · ' : '') + 'AAC Lớp Em';
+  main.replaceChildren();
+  main.className = 'view view-' + (path.replace('/', '-') || 'home');
+  route.view(main);
+  window.scrollTo(0, 0);
+}
+
+// Chặn menu nhấn giữ trên hình (cháu hay nhấn giữ lâu)
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('.card')) e.preventDefault();
+});
+
+window.addEventListener('hashchange', render);
+applySettingsToDom();
+loadLocalData().then(render);
+
+// Khi chạy thử trên máy (localhost) thì không bật chế độ offline, trừ khi thêm ?sw vào địa chỉ
+const isDev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes('sw');
+if ('serviceWorker' in navigator && location.protocol !== 'file:' && !isDev) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
