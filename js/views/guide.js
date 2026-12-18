@@ -1,6 +1,7 @@
 // Hướng dẫn: chọn công cụ theo khó khăn của bé, cài app, khoá máy, lưu ý.
 import { h } from '../ui.js';
 import { installSteps, isIOS, isAndroid } from '../install.js';
+import { isOn } from '../features.js';
 
 const SITUATIONS = [
   { q: 'Bé chưa nói được mình muốn gì, hay kéo tay người lớn, la hét hoặc ném đồ.',
@@ -35,7 +36,8 @@ const SITUATIONS = [
     tip: 'In thẻ, ép nhựa, dán velcro. Cất thẻ gần nơi dùng để lấy ra nhanh.' },
 ];
 
-export function guideView(root) {
+// Hướng dẫn khoá máy (dùng ở trang Hướng dẫn và ở Cài đặt)
+export function lockSteps() {
   const lockIOS = h('div.steps',
     h('h3', '📱 iPhone / iPad: “Truy cập được hướng dẫn”'),
     h('ol',
@@ -50,12 +52,22 @@ export function guideView(root) {
       h('li', 'Mở app, rồi mở danh sách ứng dụng gần đây.'),
       h('li', 'Bấm vào biểu tượng của app ở trên cùng, chọn ', h('b', 'Ghim'), '.'),
       h('li', 'Muốn thoát: giữ cùng lúc nút Quay lại và nút Tổng quan (hoặc vuốt lên và giữ).')));
+  return [
+    h('p', 'Trong màn hình của bé, nút Quay lại của máy không thoát được. Người lớn giữ nút ⏏ ở góc trên bên phải ', h('b', '2 giây'), ' để thoát.'),
+    h('p', 'Để bé không mở sang ứng dụng khác, bật chức năng khoá có sẵn của máy:'),
+    ...(isIOS ? [lockIOS] : isAndroid ? [lockAndroid] : [lockIOS, lockAndroid]),
+  ];
+}
 
+export function guideView(root) {
+  const situations = SITUATIONS
+    .map((s) => ({ ...s, tools: s.tools.filter(([href]) => isOn(href)) }))
+    .filter((s) => s.tools.length);
   root.append(
     h('section.panel',
       h('h2', 'Bé đang gặp khó khăn gì?'),
       h('p.muted', 'Chọn tình huống giống với bé nhất để biết nên dùng công cụ nào.'),
-      ...SITUATIONS.map((s) => h('details.situation',
+      ...situations.map((s) => h('details.situation',
         h('summary', s.q),
         h('p', '💡 ', s.tip),
         h('div.row.wrap', s.tools.map(([href, name]) => h('a.btn.primary', { href }, name)))))),
@@ -64,9 +76,7 @@ export function guideView(root) {
       installSteps()),
     h('section.panel', { id: 'khoa-may' },
       h('h2', 'Khoá máy để bé không thoát ra ngoài'),
-      h('p', 'Trong màn hình của bé, nút Quay lại của máy không thoát được. Người lớn giữ nút ⏏ ở góc trên bên phải ', h('b', '2 giây'), ' để thoát.'),
-      h('p', 'Để bé không mở sang ứng dụng khác, bật chức năng khoá có sẵn của máy:'),
-      ...(isIOS ? [lockIOS] : isAndroid ? [lockAndroid] : [lockIOS, lockAndroid])),
+      ...lockSteps()),
     h('section.panel',
       h('h2', 'Giữ an toàn dữ liệu'),
       h('p', 'Thẻ tự tạo, ảnh và giọng ghi âm chỉ nằm trên máy này. Nếu đổi máy, xoá app hoặc xoá dữ liệu trình duyệt thì sẽ mất.'),

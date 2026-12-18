@@ -1,6 +1,7 @@
 import { h } from '../ui.js';
 import { getSettings, hasOwnData } from '../store.js';
 import { isIOS, isInstalled } from '../install.js';
+import { isOn } from '../features.js';
 
 const TOOLS = [
   { href: '#/choice', icon: '👆', name: 'Bảng lựa chọn', desc: 'Cháu chỉ vào thứ mình muốn trong 2–6 hình.' },
@@ -28,7 +29,7 @@ export function homeView(root) {
   const DAY = 86400000;
   const needBackup = hasOwnData() && Date.now() - (s.lastBackup || 0) > 14 * DAY;
   root.append(...[
-    isIOS && !isInstalled() && h('a.banner.warn-banner', { href: '#/guide?cai-dat' },
+    isIOS && !isInstalled() && h('a.banner.warn-banner', { href: isOn('guide') ? '#/guide?cai-dat' : '#/settings?cai-dat' },
       h('b', '📲 Nên cài app ra màn hình chính trước khi tạo thẻ.'),
       h('span', 'Trên iPhone/iPad, thẻ tạo trong Safari không chuyển sang app đã cài và có thể bị xoá nếu lâu không mở. Bấm để xem cách cài.')),
     needBackup && h('a.banner', { href: '#/settings' },
@@ -36,9 +37,9 @@ export function homeView(root) {
       h('span', 'Thẻ tự tạo và giọng ghi âm chỉ nằm trên máy này. Bấm để xuất tệp sao lưu.')),
     s.childName && h('p.child-name', '🧒 Bảng của bé ', h('b', s.childName)),
     h('p.lead', 'Chọn công cụ, cô chuẩn bị thẻ rồi bấm ', h('b', '“Cho cháu dùng”'), '.'),
-    h('div.tiles', TOOLS.map(tile)),
+    h('div.tiles', TOOLS.filter((t) => isOn(t.href)).map(tile)),
     h('h2.section', 'Dành cho cô'),
-    h('div.tiles.small', TEACHER.map(tile)),
+    h('div.tiles.small', TEACHER.filter((t) => isOn(t.href)).map(tile)),
     h('p.foot', 'Dựa theo sổ tay “AAC cho lớp học” (nhóm PAAC, 2014). Dữ liệu chỉ lưu trên máy này.'),
     h('p.foot.credit', 'Hình: Sergio Palao, ', h('a', { href: 'https://arasaac.org', target: '_blank', rel: 'noopener' }, 'ARASAAC'),
       ' (Chính phủ Aragón), giấy phép ', h('a', { href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi', target: '_blank', rel: 'noopener' }, 'CC BY-NC-SA'), '.'),

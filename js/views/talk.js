@@ -3,6 +3,7 @@ import { h, cardEl, enterChildMode } from '../ui.js';
 import { getTool, setTool } from '../store.js';
 import { speakCard, speakSequence } from '../speech.js';
 import { cardListEditor, tipBox, playBar, toggle } from './common.js';
+import { isOn } from '../features.js';
 
 const STARTERS = ['toi-muon', 'toi-co', 'toi-thay'];
 const MAX_STRIP = 8;
@@ -36,7 +37,7 @@ export function talkSetup(root, mode) {
       'Bắt đầu với 2–3 thẻ đồ vật cháu thích.',
       'Khi cháu đưa/đọc câu, cô chỉ vào từng thẻ và nói mẫu “Tôi muốn…”, rồi đưa đồ cho cháu ngay.',
       'Mở rộng dần: nhiều đồ vật (“và”), màu sắc, số lượng, rồi “Tôi có…”, “Tôi thấy…”.',
-      'Giai đoạn I–II (trao thẻ cho người) nên tập bằng thẻ giấy thật – có thể in ở mục “In thẻ”.',
+      'Giai đoạn I–II (trao thẻ cho người) nên tập bằng thẻ giấy thật' + (isOn('print') ? ' – có thể in ở mục “In thẻ”.' : '.'),
     ] : [
       'Bảng phải luôn trong tầm mắt cháu trong suốt hoạt động.',
       'Cô làm mẫu: chỉ vào bảng và nói từ muốn cháu học (ví dụ “nữa”).',

@@ -3,6 +3,7 @@ import { h } from '../ui.js';
 import { getSettings, setSettings } from '../store.js';
 import { speakText, viVoices, onVoicesReady } from '../speech.js';
 import { installSteps } from '../install.js';
+import { isOn } from '../features.js';
 
 export function welcomeView(root) {
   const s = getSettings();
@@ -48,7 +49,9 @@ export function welcomeView(root) {
     () => [
       h('div.welcome-hero', '🌱'),
       h('h2', 'Bắt đầu từ đâu?'),
-      h('p', 'Mục ', h('b', '“Hướng dẫn”'), ' ở trang chính giúp chọn công cụ hợp với bé, theo những khó khăn bé đang gặp.'),
+      isOn('guide')
+        ? h('p', 'Mục ', h('b', '“Hướng dẫn”'), ' ở trang chính giúp chọn công cụ hợp với bé, theo những khó khăn bé đang gặp.')
+        : h('p', 'Mỗi công cụ ở trang chính đều có hộp ', h('b', '“Cách dùng”'), ' giải thích từng bước.'),
       h('p', 'Nên bắt đầu ít: 2 hình, vài phút mỗi lần, vào lúc bé vui vẻ. Bé quen rồi mới tăng dần.'),
     ],
   ];

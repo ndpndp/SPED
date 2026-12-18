@@ -2,6 +2,9 @@ import { h, toast, confirmBox } from '../ui.js';
 import { getSettings, setSettings, exportBackup, importBackup, loadLocalData } from '../store.js';
 import { viVoices, onVoicesReady, speakText } from '../speech.js';
 import { toggle } from './common.js';
+import { isOn } from '../features.js';
+import { installSteps } from '../install.js';
+import { lockSteps } from './guide.js';
 
 export function settingsView(root) {
   const s = getSettings();
@@ -90,6 +93,8 @@ export function settingsView(root) {
     h('section.panel',
       h('h2', 'Cài app, khoá máy cho bé'),
       h('p', 'Xem cách cài app ra màn hình chính và khoá máy để bé không thoát ra ngoài.'),
-      h('a.btn', { href: '#/guide?khoa-may' }, '🧭 Mở hướng dẫn')),
+      ...(isOn('guide')
+        ? [h('a.btn', { href: '#/guide?khoa-may' }, '🧭 Mở hướng dẫn')]
+        : [h('h3', 'Cài app vào máy'), installSteps(), h('h3', 'Khoá máy'), ...lockSteps()])),
   );
 }

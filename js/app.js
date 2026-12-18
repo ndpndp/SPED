@@ -1,6 +1,7 @@
 import { h, leaveChildMode } from './ui.js';
 import { applySettingsToDom, loadLocalData, getSettings } from './store.js';
 import { askPersistentStorage } from './install.js';
+import { isOn } from './features.js';
 import { welcomeView } from './views/welcome.js';
 import { guideView } from './views/guide.js';
 import { stop } from './speech.js';
@@ -54,6 +55,11 @@ function render() {
   // Lần đầu mở app: đi qua màn hình chào
   if (!getSettings().onboarded && path !== 'welcome' && !ROUTES[path]?.child) {
     location.replace('#/welcome');
+    return;
+  }
+  // Công cụ đang ẩn (js/features.js): đưa về trang chính
+  if (path && !isOn(path)) {
+    location.replace('#/');
     return;
   }
   const route = ROUTES[path] || ROUTES[''];
