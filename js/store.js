@@ -140,6 +140,21 @@ export async function deleteAudio(id) {
   audioIds.delete(id);
 }
 
+// ---------- Xoá hết dữ liệu trên máy này ----------
+// Xoá cài đặt, các bảng, thẻ tự tạo, ảnh, giọng ghi âm. Không xoá phần app đã lưu để chạy khi không có mạng.
+export async function wipeAll() {
+  try { (await dbp)?.close(); } catch { /* chưa mở hoặc mở lỗi */ }
+  dbp = undefined;
+  await new Promise((resolve) => {
+    const req = indexedDB.deleteDatabase('aac-lop-em');
+    req.onsuccess = req.onerror = req.onblocked = () => resolve();
+  });
+  Object.keys(localStorage).filter((k) => k.startsWith(LS)).forEach((k) => localStorage.removeItem(k));
+  Object.keys(sessionStorage).filter((k) => k.startsWith(LS)).forEach((k) => sessionStorage.removeItem(k));
+  customCards = [];
+  audioIds = new Set();
+}
+
 // ---------- Sao lưu (chuyển sang máy khác) ----------
 const blobToDataUrl = (b) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
 const dataUrlToBlob = (u) => fetch(u).then((r) => r.blob());

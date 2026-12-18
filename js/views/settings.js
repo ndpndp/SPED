@@ -1,5 +1,6 @@
 import { h, toast, confirmBox } from '../ui.js';
-import { getSettings, setSettings, exportBackup, importBackup, loadLocalData } from '../store.js';
+import { getSettings, setSettings, exportBackup, importBackup, loadLocalData, wipeAll, hasOwnData } from '../store.js';
+import { modal } from '../ui.js';
 import { viVoices, onVoicesReady, speakText } from '../speech.js';
 import { toggle } from './common.js';
 import { isOn } from '../features.js';
@@ -44,6 +45,32 @@ export function settingsView(root) {
     } catch (err) { toast('Không nhập được: ' + err.message, 4000); }
   } });
 
+  async function downloadBackup() {
+    const data = await exportBackup();
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: `aac-lop-em-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove();
+    setSettings({ lastBackup: Date.now() });
+  }
+
+  // Hộp xác nhận xoá: nói rõ mất những gì, gợi ý sao lưu trước, nút xoá màu đỏ
+  function askWipe() {
+    const m = modal(h('div.confirm.wipe-confirm',
+      h('h2', '🗑 Xoá hết dữ liệu trên máy này?'),
+      h('p', 'Sẽ xoá: tên bé, các bảng và thẻ cô đã chọn, thẻ tự tạo, ảnh chụp, giọng ghi âm và cài đặt. App trở lại như lúc mới cài, và sẽ hỏi lại mật mã.'),
+      h('p.warn', h('b', 'Không lấy lại được'), ' sau khi xoá. Nếu còn cần, hãy xuất sao lưu trước.'),
+      h('div.wipe-actions',
+        hasOwnData() && h('button.btn', { type: 'button', onclick: downloadBackup }, '⬇ Xuất sao lưu trước'),
+        h('button.btn', { type: 'button', onclick: () => m.close() }, 'Thôi, không xoá'),
+        h('button.btn.danger-solid', { type: 'button', onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          e.currentTarget.textContent = 'Đang xoá…';
+          await wipeAll();
+          location.replace(location.pathname + '#/');
+          location.reload();
+        } }, 'Xoá hết dữ liệu'))));
+  }
+
   root.append(
     h('section.panel',
       h('h2', 'Bé'),
@@ -75,13 +102,7 @@ export function settingsView(root) {
       h('h2', 'Sao lưu / chuyển sang máy khác'),
       h('p.muted', 'Mọi dữ liệu (thẻ của cô, ảnh, giọng ghi âm, các bảng) chỉ nằm trên máy này. Xuất tệp sao lưu để chuyển sang máy khác hoặc phòng khi xoá dữ liệu trình duyệt.'),
       h('div.row.wrap',
-        h('button.btn.primary', { type: 'button', onclick: async () => {
-          const data = await exportBackup();
-          const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
-          const a = h('a', { href: URL.createObjectURL(blob), download: `aac-lop-em-${new Date().toISOString().slice(0, 10)}.json` });
-          document.body.append(a); a.click(); a.remove();
-          setSettings({ lastBackup: Date.now() });
-        } }, '⬇ Xuất sao lưu'),
+        h('button.btn.primary', { type: 'button', onclick: downloadBackup }, '⬇ Xuất sao lưu'),
         h('button.btn', { type: 'button', onclick: () => fileIn.click() }, '⬆ Nhập sao lưu'),
         fileIn),
     ),
@@ -98,5 +119,9 @@ export function settingsView(root) {
       ...(isOn('guide')
         ? [h('a.btn', { href: '#/guide?khoa-may' }, '🧭 Mở hướng dẫn')]
         : [h('h3', 'Cài app vào máy'), installSteps(), h('h3', 'Khoá máy'), ...lockSteps()])),
+    h('section.panel.danger-zone',
+      h('h2', 'Xoá dữ liệu'),
+      h('p.muted', 'Xoá mọi thứ app đã lưu trên máy này (các bảng, thẻ tự tạo, ảnh, giọng ghi âm, cài đặt) để bắt đầu lại từ đầu. Nên dùng khi đưa máy cho người khác.'),
+      h('button.btn.danger', { type: 'button', onclick: askWipe }, '🗑 Xoá dữ liệu trên máy này')),
   );
 }

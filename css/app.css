@@ -337,6 +337,13 @@ body.modal-open { overflow: hidden; }
 }
 .chip.on { background: var(--cat); color: #fff; }
 .confirm p { font-size: 1.1rem; margin: .3rem 0 1rem; }
+.btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+.danger-zone { border-color: #e3a49f; }
+.danger-zone h2 { color: var(--danger); }
+.wipe-confirm h2 { font-size: 1.25rem; margin-bottom: .6rem; }
+.wipe-confirm p { font-size: 1.02rem; line-height: 1.5; }
+.wipe-actions { display: flex; flex-direction: column; gap: .6rem; }
+.wipe-actions .btn { width: 100%; min-height: 54px; }
 .edit-card { display: flex; flex-direction: column; gap: .8rem; }
 .edit-preview { display: flex; justify-content: center; }
 .edit-preview .card { width: 180px; --card: 168px; }
