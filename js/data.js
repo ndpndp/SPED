@@ -8,6 +8,7 @@ export const CATEGORIES = [
   { id: 'sinhhoat',  name: 'Sinh hoạt',    color: '#8e5bc7' },
   { id: 'nguoithan', name: 'Người thân, nơi chốn', color: '#a0522d' },
   { id: 'buoc',      name: 'Các bước nhỏ', color: '#4f6bd8' },
+  { id: 'sukien',    name: 'Ngày đặc biệt', color: '#d4880f' },
   { id: 'camxuc',    name: 'Cảm xúc',      color: '#e05a9a' },
   { id: 'thuoctinh', name: 'Màu, số, vị trí', color: '#1f9e9a' },
   { id: 'rieng',     name: 'Thẻ của cô',   color: '#6b7280' },
@@ -88,6 +89,11 @@ export const BUILTIN_CARDS = [
   img('ngoi-bon-cau', 'ngồi bồn cầu', 'buoc'), img('lau-giay', 'lau bằng giấy', 'buoc'), img('xa-bon-cau', 'xả nước bồn cầu', 'buoc'),
   img('keo-quan-len', 'kéo quần lên', 'buoc'), img('ha-mieng', 'há miệng', 'buoc'),
 
+  // Ngày đặc biệt (lịch tháng)
+  img('sinh-nhat', 'sinh nhật', 'sukien'), img('ngay-nghi', 'ngày nghỉ học', 'sukien'), img('o-nha', 'ở nhà', 'sukien'),
+  img('di-choi-xa', 'đi chơi xa', 'sukien'), img('di-bien', 'đi biển', 'sukien'), img('ve-que', 'về quê', 'sukien'),
+  img('tet', 'Tết', 'sukien'), img('tiec', 'tiệc', 'sukien'),
+
   // Cảm xúc
   img('vui', 'vui', 'camxuc'), img('buon', 'buồn', 'camxuc'), img('gian', 'giận', 'camxuc'), img('so', 'sợ', 'camxuc'),
   img('met', 'mệt', 'camxuc'), img('dau', 'đau', 'camxuc'), img('ngac-nhien', 'ngạc nhiên', 'camxuc'),
@@ -162,6 +168,7 @@ export const DEFAULTS = {
       ] },
     ],
   },
+  calendar: { events: [], schoolDays: true },
   print: { ids: ['toi-muon', 'xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi', 'banh-ngot', 'trai-cay', 'nuoc-uong'], size: 5, labels: true, border: true },
   ald: {
     ids: ['toi', 'muon', 'uong', 'an', 'nua', 'thich', 'nhai', 'ngon', 'khong', 'giup', 'khac', 'doi', 'xong', 'cai-gi', 'cua-toi', 'di', 'choi-tu', 'dung'],
