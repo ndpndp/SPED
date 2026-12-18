@@ -32,6 +32,12 @@ Tệp [js/features.js](js/features.js) quyết định công cụ nào hiện tr
 
 Hiện đang ẩn: Bảng lựa chọn, Thời gian biểu, Lịch tháng, Chuỗi hoạt động, Câu chuyện xã hội, Thanh câu “Tôi muốn”, Thư viện thẻ, In thẻ, Hướng dẫn. Muốn mở lại: đổi `false` thành `true`, chạy `python tools/build-sw.py`, commit rồi Push origin. Máy đã cài sẽ tự có tính năng ở lần mở app kế tiếp; dữ liệu đã tạo không bị ảnh hưởng.
 
+## Mật mã khi mở app
+
+Trước khi dùng app phải nhập mật mã 6 số (cấu hình trong [js/lock.js](js/lock.js)). Nhập đúng một lần thì máy đó nhớ, lần sau không hỏi nữa (`remember: true`). Đổi mật mã: chạy `node tools/pass-hash.mjs <6 số>` và dán kết quả vào `hash`. Tắt màn hình này: đặt `enabled: false`.
+
+Đây chỉ là lớp chặn nhẹ cho bản gửi khách hàng xem thử: code nằm công khai trên GitHub nên người rành kỹ thuật vẫn vượt qua được.
+
 ## Dữ liệu và quyền riêng tư
 
 Mọi thứ cô tạo ra (ảnh, giọng ghi âm, các bảng) chỉ lưu trong trình duyệt của máy đó, không gửi lên mạng. Muốn chuyển sang máy khác thì vào **Cài đặt › Xuất sao lưu**, rồi nhập tệp đó ở máy kia.

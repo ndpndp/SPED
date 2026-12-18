@@ -2,6 +2,7 @@ import { h, leaveChildMode } from './ui.js';
 import { applySettingsToDom, loadLocalData, getSettings } from './store.js';
 import { askPersistentStorage } from './install.js';
 import { isOn } from './features.js';
+import { needsUnlock, lockView } from './lock.js';
 import { welcomeView } from './views/welcome.js';
 import { guideView } from './views/guide.js';
 import { stop } from './speech.js';
@@ -53,6 +54,15 @@ function render() {
   document.querySelectorAll('.modal-back, .chosen-overlay').forEach((m) => m.remove());
   document.body.classList.remove('modal-open');
   const path = location.hash.replace(/^#\/?/, '').split('?')[0];
+  // Màn hình nhập mật mã trước khi dùng app (js/lock.js)
+  if (needsUnlock()) {
+    leaveChildMode();
+    header.hidden = true;
+    main.replaceChildren();
+    main.className = 'view view-lock';
+    lockView(main, render);
+    return;
+  }
   // Lần đầu mở app: đi qua màn hình chào
   if (!getSettings().onboarded && path !== 'welcome' && !ROUTES[path]?.child) {
     location.replace('#/welcome');
