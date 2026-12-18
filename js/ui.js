@@ -86,6 +86,23 @@ export function confirmBox(text, okText = 'Đồng ý') {
   });
 }
 
+// Bộ lọc theo nhóm thẻ. Màn hình rộng: các nút nhóm xuống dòng để thấy hết.
+// Điện thoại: ô chọn thả xuống (gọn, quen thuộc, không phải vuốt ngang).
+export function categoryFilter(current, onChange) {
+  const opts = [{ id: 'all', name: 'Tất cả', color: '#444' }, ...CATEGORIES];
+  const chips = h('div.chips', opts.map((c) =>
+    h('button.chip', { type: 'button', 'data-cat': c.id, style: { '--cat': c.color }, onclick: () => set(c.id) }, c.name)));
+  const select = h('select.input.cat-select', { 'aria-label': 'Chọn nhóm thẻ', onchange: (e) => set(e.target.value) },
+    opts.map((c) => h('option', { value: c.id }, c.name)));
+  function mark(v) {
+    chips.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === v));
+    select.value = v;
+  }
+  function set(v) { mark(v); onChange(v); }
+  mark(current);
+  return h('div.cat-filter', h('label.cat-select-wrap', h('span', 'Nhóm thẻ:'), select), chips);
+}
+
 // Bảng chọn thẻ cho cô. multi: chọn nhiều, theo thứ tự bấm.
 export function pickCards({ selected = [], multi = true, max = 99, title = 'Chọn thẻ' } = {}) {
   return new Promise((resolve) => {
@@ -95,12 +112,9 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
     const grid = h('div.grid.pick-grid');
     const count = h('span');
     const search = h('input.search', { type: 'search', placeholder: 'Tìm thẻ…', oninput: (e) => { q = e.target.value.trim().toLowerCase(); draw(); } });
-    const chips = h('div.chips',
-      [{ id: 'all', name: 'Tất cả', color: '#444' }, ...CATEGORIES].map((c) =>
-        h('button.chip', { type: 'button', 'data-cat': c.id, style: { '--cat': c.color }, onclick: () => { cat = c.id; draw(); } }, c.name)));
+    const chips = categoryFilter(cat, (v) => { cat = v; grid.scrollTop = 0; draw(); });
 
     function draw() {
-      chips.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
       const list = allCards().filter((c) => (cat === 'all' || c.cat === cat) && (!q || c.label.toLowerCase().includes(q)));
       grid.replaceChildren(...list.map((c) => {
         const idx = chosen.indexOf(c.id);

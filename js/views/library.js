@@ -1,4 +1,4 @@
-import { h, cardEl, modal, toast, confirmBox, audioBadge } from '../ui.js';
+import { h, cardEl, modal, toast, confirmBox, audioBadge, categoryFilter } from '../ui.js';
 import { CATEGORIES } from '../data.js';
 import {
   allCards, cardById, setOverride, saveCustomCard, deleteCustomCard,
@@ -10,12 +10,9 @@ export function libraryView(root) {
   let cat = 'all';
   let q = '';
   const grid = h('div.grid.lib-grid');
-  const chips = h('div.chips',
-    [{ id: 'all', name: 'Tất cả', color: '#444' }, ...CATEGORIES].map((c) =>
-      h('button.chip', { type: 'button', 'data-cat': c.id, style: { '--cat': c.color }, onclick: () => { cat = c.id; draw(); } }, c.name)));
+  const chips = categoryFilter(cat, (v) => { cat = v; draw(); });
 
   function draw() {
-    chips.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
     const list = allCards({ includeHidden: true })
       .filter((c) => (cat === 'all' || c.cat === cat) && (!q || c.label.toLowerCase().includes(q)));
     grid.replaceChildren(
