@@ -57,7 +57,11 @@ export function schedulePlay(root) {
   const st = getTool('schedule');
   const exit = enterChildMode('#/schedule');
   const list = h('div.sched', { class: st.orient === 'ngang' ? 'horizontal' : 'vertical' });
-  const doneBtn = h('button.btn.primary.big.sched-done', { type: 'button', onclick: markDone }, '✓ Xong việc này');
+  const doneBtn = h('button.btn.primary.big', { type: 'button', onclick: markDone }, '✓ Xong việc này');
+  // Hoàn tác lần đánh dấu gần nhất (khi bé hoặc người lớn chạm nhầm)
+  const undoBtn = h('button.icon-btn.big', { type: 'button', 'aria-label': 'Bỏ đánh dấu việc vừa xong', onclick: undoDone }, '↶');
+  const bar = h('div.sched-bar', undoBtn, doneBtn);
+  let busy = false;
 
   const current = () => st.ids.findIndex((_, i) => !st.done.includes(i) && !st.cancelled.includes(i));
 
@@ -74,20 +78,35 @@ export function schedulePlay(root) {
         }));
     }));
     doneBtn.hidden = cur < 0;
+    undoBtn.hidden = !st.done.length;
     if (cur < 0) list.append(h('div.all-done', '🎉 Xong hết rồi!'));
-    list.querySelector('.now')?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    list.querySelector('.now')?.scrollIntoView({ block: 'center', inline: 'center', behavior: document.documentElement.dataset.motion === 'low' ? 'auto' : 'smooth' });
   }
   async function markDone() {
+    // Chặn chạm liên tiếp: mỗi lần chỉ đánh dấu một việc, nghỉ một nhịp rồi mới nhận chạm tiếp
+    if (busy) return;
     const cur = current();
     if (cur < 0) return;
+    busy = true;
+    doneBtn.disabled = true;
+    setTimeout(() => { busy = false; doneBtn.disabled = false; }, 1500);
     st.done.push(cur);
     setTool('schedule', st);
     draw();
     const nx = current();
     if (nx >= 0) { await speakText('Tiếp theo'); speakCard(st.ids[nx]); }
   }
+  function undoDone() {
+    if (!st.done.length) return;
+    st.done.pop();
+    setTool('schedule', st);
+    busy = false; doneBtn.disabled = false;
+    draw();
+    const cur = current();
+    if (cur >= 0) speakCard(st.ids[cur]);
+  }
   draw();
   const cur = current();
   if (cur >= 0) speakText('Bây giờ').then(() => speakCard(st.ids[cur]));
-  root.append(exit, list, doneBtn);
+  root.append(exit, list, bar);
 }

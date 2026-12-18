@@ -16,6 +16,7 @@ export const SETTING_DEFAULTS = {
   childName: '',
   onboarded: false,
   lastBackup: 0,       // lần xuất sao lưu gần nhất (ms)
+  lowMotion: false,    // giảm chuyển động cho bé nhạy cảm
 };
 
 export function getSettings() {
@@ -32,6 +33,7 @@ export function applySettingsToDom(s = getSettings()) {
   r.dataset.size = s.cardSize;
   r.dataset.labels = s.showLabels ? 'on' : 'off';
   r.dataset.upper = s.upper ? 'on' : 'off';
+  r.dataset.motion = s.lowMotion ? 'low' : 'normal';
 }
 
 export function getTool(name) {

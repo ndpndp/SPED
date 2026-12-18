@@ -52,6 +52,8 @@ export function settingsView(root) {
       seg('Cỡ thẻ:', 'cardSize', [['s', 'Nhỏ'], ['m', 'Vừa'], ['l', 'To']]),
       toggle('Hiện chữ dưới hình', s.showLabels, (v) => setSettings({ showLabels: v }), 'Nên bật để cháu làm quen chữ cùng hình.'),
       toggle('Chữ in hoa', s.upper, (v) => setSettings({ upper: v })),
+      toggle('Giảm chuyển động', s.lowMotion, (v) => setSettings({ lowMotion: v }),
+        'Tắt rung, phóng to và hiệu ứng trượt. Nên bật cho bé dễ bị kích thích hoặc khó chịu với chuyển động.'),
     ),
     h('section.panel',
       h('h2', 'Giọng đọc'),

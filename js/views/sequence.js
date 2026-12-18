@@ -134,7 +134,7 @@ export function sequencePlay(root) {
         idx > 0 && h('button.icon-btn.big', { type: 'button', 'aria-label': 'Quay lại bước trước', onclick: () => { idx--; draw(); sayStep(idx); } }, '↶'),
         h('button.btn.primary.big.seq-done', { type: 'button', onclick: next }, idx === n - 1 ? '✓ Xong rồi' : '✓ Xong bước này')),
     ].filter(Boolean));
-    wrap.querySelector('.seq-item.now')?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
+    wrap.querySelector('.seq-item.now')?.scrollIntoView({ block: 'center', inline: 'center', behavior: document.documentElement.dataset.motion === 'low' ? 'auto' : 'smooth' });
   }
   function next() {
     idx++;

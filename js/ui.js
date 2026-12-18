@@ -141,18 +141,24 @@ export function enterChildMode(exitTo) {
   const el = document.documentElement;
   el.requestFullscreen?.().catch(() => {});
   const ring = h('span.hold-ring');
-  let timer;
+  let timer = null;
+  // Giữ 2 giây bằng ngón tay, chuột, hoặc giữ phím Enter / Space (cho người hỗ trợ dùng bàn phím)
+  const start = () => {
+    if (timer) return;
+    btn.classList.add('holding');
+    timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, 2000);
+  };
   const btn = h('button.hold-exit', {
-    type: 'button', 'aria-label': 'Giữ 2 giây để thoát',
-    onpointerdown: (e) => {
-      e.preventDefault();
-      btn.classList.add('holding');
-      timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, 2000);
-    },
+    type: 'button', 'aria-label': 'Giữ 2 giây để thoát (giữ chạm, hoặc giữ phím Enter hay Space)',
+    onpointerdown: (e) => { e.preventDefault(); start(); },
     onpointerup: cancel, onpointerleave: cancel, onpointercancel: cancel,
+    onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } },
+    onkeyup: (e) => { if (e.key === 'Enter' || e.key === ' ') cancel(); },
+    onblur: cancel,
+    onclick: (e) => e.preventDefault(),
     oncontextmenu: (e) => e.preventDefault(),
   }, ring, '⏏');
-  function cancel() { clearTimeout(timer); btn.classList.remove('holding'); }
+  function cancel() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
   return btn;
 }
 export function leaveChildMode() {

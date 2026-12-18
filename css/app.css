@@ -258,6 +258,7 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
   font-size: 1rem; display: flex; align-items: center; justify-content: center; touch-action: none;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+.hold-exit:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 .hold-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--primary); clip-path: inset(100% 0 0 0); }
 .hold-exit.holding .hold-ring { animation: fill 2s linear forwards; }
 @keyframes fill { to { clip-path: inset(0 0 0 0); } }
@@ -324,10 +325,14 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
 .sched-item.now .card { box-shadow: 0 0 0 6px var(--primary-soft), 0 8px 24px rgb(0 0 0 / .15); transform: scale(1.06); }
 .now-tag { background: var(--primary); color: #fff; font-weight: 700; padding: .25rem .8rem; border-radius: 999px; margin-bottom: .5rem; }
 .all-done { font-size: clamp(1.6rem, 7vmin, 3rem); font-weight: 800; padding: 4vmin; text-align: center; }
-.sched-done {
+.sched-bar {
   position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 25;
-  width: min(90vw, 420px); min-height: 72px; font-size: 1.4rem;
+  width: min(92vw, 480px); display: flex; gap: .8rem; align-items: center;
 }
+.sched-bar .btn { flex: 1; min-height: 72px; font-size: 1.4rem; }
+.sched-bar .btn:disabled { opacity: .55; }
+.sched-bar .icon-btn { width: 64px; height: 64px; flex: none; background: #fff; }
+.sched-bar [hidden] { display: none; }
 
 /* Chuỗi hoạt động */
 .seq-chips { flex-wrap: wrap; overflow: visible; margin-bottom: 1rem; }
@@ -456,8 +461,7 @@ textarea.input { resize: vertical; line-height: 1.45; font-size: 1.05rem; }
 .cg-options.tiles .cg-svg { max-height: 34vh; }
 .cg-options.tiles .cg-face { width: min(38vw, 30vh); }
 .cg-tile.right, .card.cg-answer.right { border-color: #2e9e44; box-shadow: 0 0 0 6px #c8ebcf; }
-.cg-tile.hint, .card.cg-answer.hint { animation: hint 1s ease-in-out 3; border-color: #f2b705; }
-@keyframes hint { 50% { transform: scale(1.06); box-shadow: 0 0 0 8px #fde9a6; } }
+.cg-tile.hint, .card.cg-answer.hint { border-color: #f2b705; box-shadow: 0 0 0 8px #fde9a6; }
 .cg-tick { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18vmin; color: #2e9e44; font-weight: 800; pointer-events: none; text-shadow: 0 0 8px #fff; }
 @media (orientation: portrait) { .cg-options.tiles { flex-direction: column; align-items: center; } .cg-options.tiles .cg-tile { width: min(80vw, 46vh); flex: none; } }
 
@@ -474,16 +478,19 @@ textarea.input { resize: vertical; line-height: 1.45; font-size: 1.05rem; }
 .card.small .label { font-size: .85rem; }
 .card.reading { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 4px #f2b705; transition: .15s; }
 .strip-hint { color: var(--muted); padding: 0 .6rem; }
+.strip .clear-btn { flex: none; color: var(--danger); }
+.undo-btn { margin: 0 .4rem; min-height: 56px; font-size: 1.05rem; background: #fff8e1; border-color: #f2b705; }
+.strip-cards.full { box-shadow: inset 0 0 0 3px #f2b705; }
 .strip-actions { display: flex; gap: .4rem; align-items: center; }
 .speak-btn { min-height: 56px; font-size: 1.15rem; }
-.talk-grid { flex: 1; overflow-y: auto; padding: 1rem; align-content: start; grid-template-columns: repeat(auto-fill, minmax(max(var(--card), 15vmin), 1fr)); }
+.talk-grid { flex: 1; overflow-y: auto; padding: 1rem; align-content: start; width: 100%; max-width: calc(var(--cols, 4) * 200px); margin: 0 auto; --card: min(170px, calc((100vw - 2rem) / var(--cols, 4) - 1rem)); }
 .card.starter { border-width: 5px; background: #fff8e1; }
 @media (max-width: 560px) {
   .strip { flex-wrap: wrap; padding-right: 60px; }
   .strip-cards { flex-basis: 100%; order: 1; }
-  .strip-actions { order: 0; width: 100%; }
+  .strip-actions { order: 0; flex: 1; }
   .speak-btn { flex: 1; }
-  .talk-grid { --card: 96px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding: .7rem; }
+  .talk-grid { --card: calc((100vw - 1.4rem) / var(--cols, 3) - .6rem); gap: .5rem; padding: .7rem; }
   .talk-grid .card .label { font-size: .95rem; }
 }
 
@@ -503,6 +510,14 @@ textarea.input { resize: vertical; line-height: 1.45; font-size: 1.05rem; }
   .print-sheet { border: none; padding: 0; margin: 0; }
   .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Tuỳ chọn “Giảm chuyển động” trong Cài đặt: tắt rung, phóng to, trượt */
+:root[data-motion="low"] *, :root[data-motion="low"] *::before, :root[data-motion="low"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+:root[data-motion="low"] .card:active, :root[data-motion="low"] .btn:active, :root[data-motion="low"] .icon-btn:active,
+:root[data-motion="low"] .tile:active, :root[data-motion="low"] .sched-item.now .card,
+:root[data-motion="low"] .seq-item.now .card, :root[data-motion="low"] .card.reading { transform: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

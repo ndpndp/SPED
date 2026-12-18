@@ -3,6 +3,7 @@ import { getSettings, getAudio, hasAudio, cardById } from './store.js';
 
 const synth = window.speechSynthesis;
 let currentAudio = null;
+let finishAudio = null; // kết thúc lời hứa của bản ghi đang phát khi bị dừng
 
 export function viVoices() {
   if (!synth) return [];
@@ -18,11 +19,15 @@ export function onVoicesReady(cb) {
 export function stop() {
   synth?.cancel();
   if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  finishAudio?.(true);
 }
 
+// Đọc một câu. Lời đang đọc dở (nếu có) bị dừng, để bé chỉ nghe phản hồi cho lần chạm mới nhất.
 export function speakText(text) {
   const s = getSettings();
   if (!s.speak || !synth || !text) return Promise.resolve();
+  const busy = synth.speaking || synth.pending || currentAudio;
+  if (busy) stop();
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'vi-VN';
@@ -30,24 +35,30 @@ export function speakText(text) {
     const v = viVoices().find((x) => x.voiceURI === s.voiceURI) || viVoices()[0];
     if (v) u.voice = v;
     u.onend = u.onerror = () => resolve();
-    synth.speak(u);
+    // Một số trình duyệt bỏ mất câu nếu đọc ngay sau khi vừa dừng
+    if (busy) setTimeout(() => synth.speak(u), 60); else synth.speak(u);
     // Phòng trường hợp trình duyệt không báo kết thúc
     setTimeout(resolve, 1500 + text.length * 180);
   });
 }
 
+// Phát giọng ghi âm. Trả về false nếu phát lỗi, để dùng giọng máy thay thế.
 async function playRecording(id) {
-  const blob = await getAudio(id);
+  const blob = await getAudio(id).catch(() => null);
   if (!blob) return false;
   const url = URL.createObjectURL(blob);
   const a = new Audio(url);
   currentAudio = a;
-  await new Promise((resolve) => {
-    a.onended = a.onerror = resolve;
-    a.play().catch(resolve);
+  const ok = await new Promise((resolve) => {
+    finishAudio = resolve;
+    a.onended = () => resolve(true);
+    a.onerror = () => resolve(false);
+    a.play().catch(() => resolve(false));
   });
+  finishAudio = null;
+  if (currentAudio === a) currentAudio = null;
   URL.revokeObjectURL(url);
-  return true;
+  return ok;
 }
 
 // Đọc một thẻ

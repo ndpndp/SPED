@@ -53,20 +53,37 @@ export function talkPlay(root, mode) {
   const isSentence = mode === 'sentence';
   const exit = enterChildMode(`#/${mode}`);
   let strip = [];
+  let undo = null;      // câu vừa xoá hết, để lấy lại nếu chạm nhầm
+  let undoTimer;
 
   const stripEl = h('div.strip-cards');
+  // Nút xoá hết đặt ở đầu bên trái, xa nút Đọc, để tránh chạm nhầm
   const stripBar = h('div.strip',
+    h('button.icon-btn.big.clear-btn', { type: 'button', 'aria-label': 'Xoá hết', onclick: clearAll }, '✕'),
     stripEl,
     h('div.strip-actions',
-      h('button.btn.primary.speak-btn', { type: 'button', onclick: read, 'aria-label': 'Đọc câu' }, '🔊 Đọc'),
       h('button.icon-btn.big', { type: 'button', 'aria-label': 'Xoá thẻ cuối', onclick: () => { strip.pop(); drawStrip(); } }, '⌫'),
-      h('button.icon-btn.big', { type: 'button', 'aria-label': 'Xoá hết', onclick: () => { strip = []; drawStrip(); } }, '✕'),
+      h('button.btn.primary.speak-btn', { type: 'button', onclick: read, 'aria-label': 'Đọc câu' }, '🔊 Đọc'),
     ));
 
   function drawStrip() {
     stripEl.replaceChildren(...strip.map((id) => cardEl(id, { tag: 'div.card', class: 'small' })));
-    if (!strip.length) stripEl.append(h('span.strip-hint', isSentence ? 'Chạm thẻ để ghép câu' : 'Chạm từ để nói'));
+    if (!strip.length) {
+      stripEl.append(undo
+        ? h('button.btn.undo-btn', { type: 'button', onclick: () => { strip = undo; undo = null; drawStrip(); } }, '↶ Lấy lại câu')
+        : h('span.strip-hint', isSentence ? 'Chạm thẻ để ghép câu' : 'Chạm từ để nói'));
+    }
     stripEl.scrollLeft = stripEl.scrollWidth;
+  }
+  function clearAll() {
+    if (!strip.length) return;
+    undo = strip; strip = [];
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => { undo = null; if (!strip.length) drawStrip(); }, 8000);
+    drawStrip();
+  }
+  function flashFull() {
+    stripEl.classList.remove('full'); void stripEl.offsetWidth; stripEl.classList.add('full');
   }
   function read() {
     if (!strip.length) return;
@@ -74,7 +91,12 @@ export function talkPlay(root, mode) {
     speakSequence(strip, (i) => els.forEach((e, j) => e.classList.toggle('reading', j === i)));
   }
   function add(id) {
-    if (strip.length >= MAX_STRIP) return;
+    // Luôn đọc từ khi chạm, kể cả khi thanh câu đã đầy
+    undo = null;
+    if (strip.length >= MAX_STRIP && !(isSentence && STARTERS.includes(id))) {
+      if (isSentence) { speakCard(id); flashFull(); return; }
+      strip.shift(); // bảng từ: bỏ từ cũ nhất, giữ 8 từ gần nhất
+    }
     if (isSentence && STARTERS.includes(id)) {
       strip = [id, ...strip.filter((x) => !STARTERS.includes(x))];
     } else {
@@ -85,7 +107,10 @@ export function talkPlay(root, mode) {
     drawStrip();
   }
 
-  const grid = h('div.grid.talk-grid', { 'data-mode': mode },
+  // Số cột cố định theo số thẻ (không đổi khi xoay máy) để mỗi từ luôn ở đúng một chỗ
+  const count = (isSentence ? st.starters.length : 0) + st.ids.length;
+  const cols = count <= 4 ? 2 : count <= 9 ? 3 : count <= 20 ? 4 : 5;
+  const grid = h('div.grid.talk-grid', { 'data-mode': mode, style: { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, '--cols': cols } },
     isSentence && st.starters.map((id) => cardEl(id, { class: 'starter', onclick: () => add(id) })),
     st.ids.map((id) => cardEl(id, { onclick: () => add(id) })));
 
