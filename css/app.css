@@ -167,6 +167,8 @@ button.card:active { transform: scale(.96); }
 .face-emoji[data-len="long"] { font-size: calc(var(--card) * .25); }
 .face-text { display: flex; align-items: center; justify-content: center; font-size: calc(var(--card) * .5); font-weight: 750; color: #234; }
 .face-swatch { border: 2px solid #ddd; }
+.face-label { display: flex; align-items: center; justify-content: center; text-align: center; padding: 6%; background: #f3efe8 !important;
+  font-weight: 800; font-size: calc(var(--card) * .17); line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
 .card .label {
   font-size: var(--label); font-weight: 650; line-height: 1.2; min-height: 1.2em;
   overflow-wrap: anywhere;

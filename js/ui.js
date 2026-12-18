@@ -31,7 +31,18 @@ export function h(tag, attrs, ...kids) {
 export function cardFace(c) {
   if (!c) return h('div.face.face-text', '?');
   if (c.blank) return h('div.face');
-  if (c.img) return h('img.face', { src: c.img, alt: '', draggable: 'false', loading: 'lazy' });
+  if (c.img) {
+    // Hình không tải được (mất mạng, máy chưa lưu đủ hình…): hiện chữ to thay cho biểu tượng ảnh vỡ,
+    // và tự thử tải lại khi có mạng
+    const img = h('img.face', { src: c.img, alt: '', draggable: 'false', loading: 'lazy' });
+    img.addEventListener('error', () => {
+      if (!img.isConnected) return;
+      const fallback = h('div.face.face-label', c.label || '');
+      img.replaceWith(fallback);
+      window.addEventListener('online', () => { if (fallback.isConnected) fallback.replaceWith(cardFace(c)); }, { once: true });
+    }, { once: true });
+    return img;
+  }
   if (c.swatch) return h('div.face.face-swatch', { style: { background: c.swatch } });
   if (c.text) return h('div.face.face-text', c.text);
   if (c.emoji) return h('div.face.face-emoji', { 'data-len': [...c.emoji].length > 2 ? 'long' : null }, c.emoji);
