@@ -13,11 +13,18 @@ Chạy trên điện thoại, máy tính bảng và máy tính. Là trang web t�
 | Thời gian biểu | Hoạt động trong ngày, đánh dấu xong, che hoạt động bị huỷ bằng biểu tượng “không” |
 | Thanh câu “Tôi muốn” | Ghép thẻ thành câu, đọc to và tô sáng từng thẻ (PECS giai đoạn IV, mở rộng màu/số/“và”) |
 | Bảng từ giao tiếp (ALD) | Các từ chính: muốn, nữa, giúp, không, khác, xong… |
+| Lịch tháng | Đánh dấu ngày đặc biệt; bé xem hôm nay là ngày gì, còn mấy ngày nữa đến sự kiện |
+| Chuỗi hoạt động | Rửa tay, đánh răng, mặc đồ… làm theo từng bước hình; ẩn dần hình bước bé đã thuộc; phần thưởng cuối chuỗi |
+| Câu chuyện xã hội | Truyện ngắn có hình (lớp mới, cắt tóc, khám bác sĩ, chờ đến lượt), soạn truyện riêng, tự thay tên bé, đọc to |
+| Học khái niệm | Trên–dưới, trong–ngoài, to–nhỏ, nhiều–ít, vui–buồn; 4 bước: xem, chọn hình, có/không, ở đâu |
+| Hướng dẫn | Chọn công cụ theo khó khăn của bé, cách cài app, khoá máy, giữ dữ liệu |
 | Thư viện thẻ | Chụp ảnh đồ vật thật làm thẻ, đổi tên, ẩn thẻ, **ghi âm giọng cô** |
 | In thẻ | In thẻ 3/4/5/7 cm để ép nhựa, dán velcro |
 | Cài đặt | Cỡ thẻ, chữ in hoa, giọng đọc, sao lưu/chuyển sang máy khác |
 
-**Chế độ của cháu:** khi bấm “Cho cháu dùng”, thanh điều khiển ẩn đi. Muốn thoát, **giữ nút ⏏ ở góc trên bên phải 2 giây**.
+**Chế độ của cháu:** khi bấm “Cho cháu dùng”, thanh điều khiển ẩn đi và nút Quay lại của máy không thoát được. Muốn thoát, **giữ nút ⏏ ở góc trên bên phải 2 giây**.
+
+Lần đầu mở app có màn hình chào: nhập tên bé, nghe thử giọng đọc, hướng dẫn cài app.
 
 ## Dữ liệu và quyền riêng tư
 
@@ -76,6 +83,8 @@ js/ui.js         – thẻ hình, hộp chọn thẻ, chế độ của cháu
 js/views/*.js    – từng màn hình
 ```
 
-## Dự kiến giai đoạn 2
+## Dự kiến tiếp theo
 
-Chuỗi hoạt động (ví dụ rửa tay) có phần thưởng, lịch tháng, câu chuyện xã hội, trò chơi khái niệm (trên/dưới, to/nhỏ), hồ sơ từng cháu và theo dõi giai đoạn PECS.
+- Cô soạn sẵn bộ bảng cho từng cháu, gửi tệp qua Zalo để phụ huynh nhập vào app.
+- Tờ hướng dẫn in kèm mã QR để phát cho phụ huynh.
+- Hồ sơ nhiều cháu trên cùng một máy, theo dõi giai đoạn PECS.
