@@ -51,6 +51,7 @@ const main = document.getElementById('view');
 function render() {
   stop();
   document.querySelectorAll('.modal-back, .chosen-overlay').forEach((m) => m.remove());
+  document.body.classList.remove('modal-open');
   const path = location.hash.replace(/^#\/?/, '').split('?')[0];
   // Lần đầu mở app: đi qua màn hình chào
   if (!getSettings().onboarded && path !== 'welcome' && !ROUTES[path]?.child) {

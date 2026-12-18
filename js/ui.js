@@ -63,10 +63,16 @@ export function modal(content, { onClose } = {}) {
   const back = h('div.modal-back');
   const box = h('div.modal', { role: 'dialog' }, content);
   back.append(box);
-  const close = () => { back.remove(); onClose?.(); };
+  const close = () => {
+    back.remove();
+    // Mở lại cuộn trang khi không còn hộp thoại nào
+    if (!document.querySelector('.modal-back')) document.body.classList.remove('modal-open');
+    onClose?.();
+  };
   back.addEventListener('click', (e) => { if (e.target === back) close(); });
   document.body.append(back);
-  return { close, box };
+  document.body.classList.add('modal-open'); // khoá cuộn trang phía sau khi hộp thoại đang mở
+  return { close, box, back };
 }
 
 export function confirmBox(text, okText = 'Đồng ý') {
@@ -124,6 +130,7 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
       grid,
     ), { onClose: () => resolve(null) });
     m.box.classList.add('full');
+    m.back.classList.add('full-back');
     draw();
   });
 }

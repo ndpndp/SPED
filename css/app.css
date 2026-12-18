@@ -221,13 +221,41 @@ input[type=range] { width: 100%; accent-color: var(--primary); }
   background: var(--bg); border-radius: 20px; padding: 1.1rem; width: min(560px, 100%);
   max-height: calc(100dvh - 2rem); overflow: auto;
 }
-.modal.full { width: min(1100px, 100%); height: calc(100dvh - 2rem); padding: 0; display: flex; }
-.picker { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.modal.full { width: min(1100px, 100%); height: calc(100dvh - 2rem); padding: 0; display: flex; overflow: hidden; }
+.picker { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+body.modal-open { overflow: hidden; }
+.modal-back, .modal, .pick-grid { overscroll-behavior: contain; }
 .picker-head { display: flex; align-items: center; gap: .5rem; padding: .9rem 1rem .5rem; }
 .picker-head h2 { flex: 1; font-size: 1.15rem; }
 .picker-tools { display: flex; flex-direction: column; gap: .6rem; padding: 0 0 .8rem; }
 .picker .picker-tools { padding: 0 1rem .7rem; }
-.pick-grid { --card: 96px; overflow-y: auto; padding: .7rem 1rem 1.2rem; flex: 1; align-content: start; }
+/* min-height: 0 để danh sách thẻ tự cuộn bên trong, đầu bảng (tiêu đề, Xong, tìm kiếm) luôn đứng yên */
+.pick-grid { --card: 96px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: .7rem 1rem 1.2rem; flex: 1 1 auto; min-height: 0; align-content: start; }
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 560px) {
+  /* Bảng chọn thẻ: toàn màn hình, 4 cột thẻ nhỏ để thấy được nhiều thẻ */
+  .modal-back.full-back { padding: 0; }
+  .modal.full { width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+  .picker-head { padding: calc(.6rem + var(--safe-top)) .8rem .4rem; }
+  .picker-head h2 { font-size: 1.05rem; }
+  .picker .picker-tools { padding: 0 .8rem .5rem; gap: .45rem; }
+  .picker .search { min-height: 42px; }
+  .pick-grid { --card: 70px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; padding: .4rem .6rem calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .pick-grid .card, .lib-grid .card, .edit-grid .card, .mini-grid .card { padding: 3px; border-width: 3px; border-radius: 12px; gap: 2px; }
+  .pick-grid .card .label { font-size: .74rem; }
+  .pick-grid .card .badge { top: -6px; right: -6px; min-width: 22px; height: 22px; font-size: .75rem; padding: 0 4px; }
+  /* Trang soạn thẻ: 3 cột, nút ◀ ✕ ▶ gọn lại */
+  .edit-grid { --card: 84px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .edit-grid .card .label, .lib-grid .card .label, .mini-grid .card .label { font-size: .8rem; }
+  .edit-actions .icon-btn { width: 100%; height: 34px; border-radius: 8px; font-size: .85rem; }
+  .edit-actions { gap: 3px; }
+  .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .mini-grid { --card: 70px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
+  .view { padding: .8rem .8rem 6.5rem; }
+  .lead { font-size: 1rem; }
+  .tips { padding: .6rem .8rem; }
+}
 .search { min-height: 46px; border: 2px solid var(--line); border-radius: 12px; padding: .5rem .9rem; background: #fff; }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chip {
