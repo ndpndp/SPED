@@ -84,6 +84,12 @@ document.addEventListener('contextmenu', (e) => {
   if (e.target.closest('.card')) e.preventDefault();
 });
 
+// Chiều cao màn hình thật (trừ thanh địa chỉ) cho trình duyệt cũ không hiểu đơn vị dvh
+function setVh() { document.documentElement.style.setProperty('--vh', window.innerHeight / 100 + 'px'); }
+setVh();
+window.addEventListener('resize', setVh);
+window.addEventListener('orientationchange', () => setTimeout(setVh, 300));
+
 window.addEventListener('hashchange', render);
 applySettingsToDom();
 loadLocalData().then(render);
