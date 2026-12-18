@@ -7,6 +7,7 @@ export const CATEGORIES = [
   { id: 'an',        name: 'Ăn uống',      color: '#d9473f' },
   { id: 'sinhhoat',  name: 'Sinh hoạt',    color: '#8e5bc7' },
   { id: 'nguoithan', name: 'Người thân, nơi chốn', color: '#a0522d' },
+  { id: 'buoc',      name: 'Các bước nhỏ', color: '#4f6bd8' },
   { id: 'camxuc',    name: 'Cảm xúc',      color: '#e05a9a' },
   { id: 'thuoctinh', name: 'Màu, số, vị trí', color: '#1f9e9a' },
   { id: 'rieng',     name: 'Thẻ của cô',   color: '#6b7280' },
@@ -75,6 +76,15 @@ export const BUILTIN_CARDS = [
   img('truong-hoc', 'trường học', 'nguoithan'), img('sieu-thi', 'siêu thị', 'nguoithan'),
   img('cong-vien', 'công viên', 'nguoithan'), img('bac-si', 'bác sĩ', 'nguoithan'),
 
+  // Các bước nhỏ (dùng cho chuỗi hoạt động)
+  img('mo-voi', 'mở vòi nước', 'buoc'), img('lam-uot-tay', 'làm ướt tay', 'buoc'), img('xoa-xa-phong', 'lấy xà phòng', 'buoc'),
+  img('cha-tay', 'chà tay', 'buoc'), img('xa-nuoc', 'xả sạch tay', 'buoc'), img('khoa-voi', 'khoá vòi nước', 'buoc'),
+  img('lau-tay', 'lau khô tay', 'buoc'), img('lay-kem', 'lấy kem đánh răng', 'buoc'), img('suc-mieng', 'súc miệng', 'buoc'),
+  img('lau-mieng', 'lau miệng', 'buoc'), img('mac-quan-lot', 'mặc quần lót', 'buoc'), img('mac-quan', 'mặc quần', 'buoc'),
+  img('mac-ao', 'mặc áo', 'buoc'), img('mang-vo', 'mang vớ', 'buoc'), img('keo-quan-xuong', 'kéo quần xuống', 'buoc'),
+  img('ngoi-bon-cau', 'ngồi bồn cầu', 'buoc'), img('lau-giay', 'lau bằng giấy', 'buoc'), img('xa-bon-cau', 'xả nước bồn cầu', 'buoc'),
+  img('keo-quan-len', 'kéo quần lên', 'buoc'),
+
   // Cảm xúc
   img('vui', 'vui', 'camxuc'), img('buon', 'buồn', 'camxuc'), img('gian', 'giận', 'camxuc'), img('so', 'sợ', 'camxuc'),
   img('met', 'mệt', 'camxuc'), img('dau', 'đau', 'camxuc'), img('ngac-nhien', 'ngạc nhiên', 'camxuc'),
@@ -102,6 +112,17 @@ export const DEFAULTS = {
   sentence: {
     starters: ['toi-muon'], autoStarter: true,
     ids: ['banh-ngot', 'trai-cay', 'nuoc-uong', 'thoi-bong-bong', 'xe-do-choi', 'xep-hinh', 'va', 'do', 'xanh-duong', 'so-2', 'so-3'],
+  },
+  // Chuỗi hoạt động: các chuỗi mẫu, cô sửa hoặc thêm chuỗi mới
+  sequence: {
+    current: 'rua-tay',
+    mode: 'tung-buoc',   // tung-buoc: từng bước một | ca-chuoi: thấy cả chuỗi
+    list: [
+      { id: 'rua-tay', name: 'Rửa tay', ids: ['mo-voi', 'lam-uot-tay', 'xoa-xa-phong', 'cha-tay', 'xa-nuoc', 'khoa-voi', 'lau-tay'], rewards: [], known: [] },
+      { id: 'danh-rang', name: 'Đánh răng', ids: ['lay-kem', 'danh-rang', 'suc-mieng', 'lau-mieng'], rewards: ['thu-bong', 'doc-truyen'], known: [] },
+      { id: 'mac-do', name: 'Mặc đồ', ids: ['mac-quan-lot', 'mac-quan', 'mac-ao', 'mang-vo', 'mang-giay'], rewards: ['xich-du'], known: [] },
+      { id: 've-sinh', name: 'Đi vệ sinh', ids: ['keo-quan-xuong', 'ngoi-bon-cau', 'lau-giay', 'keo-quan-len', 'xa-bon-cau', 'rua-tay'], rewards: [], known: [] },
+    ],
   },
   print: { ids: ['toi-muon', 'xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi', 'banh-ngot', 'trai-cay', 'nuoc-uong'], size: 5, labels: true, border: true },
   ald: {

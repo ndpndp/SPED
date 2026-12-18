@@ -6,6 +6,7 @@ const TOOLS = [
   { href: '#/choice', icon: '👆', name: 'Bảng lựa chọn', desc: 'Cháu chỉ vào thứ mình muốn trong 2–6 hình.' },
   { href: '#/first-then', icon: '1️⃣', name: 'Đầu tiên – Sau đó', desc: 'Làm việc này trước, rồi được việc cháu thích.' },
   { href: '#/schedule', icon: '🗓️', name: 'Thời gian biểu', desc: 'Các hoạt động trong ngày, xong thì đánh dấu.' },
+  { href: '#/sequence', icon: '🪜', name: 'Chuỗi hoạt động', desc: 'Rửa tay, đánh răng, mặc đồ… làm theo từng bước.' },
   { href: '#/sentence', icon: '🙋', name: 'Thanh câu "Tôi muốn"', desc: 'Ghép thẻ thành câu và đọc to (PECS giai đoạn IV).' },
   { href: '#/ald', icon: '🗣️', name: 'Bảng từ giao tiếp', desc: 'Các từ chính: muốn, nữa, giúp, không, xong…' },
 ];

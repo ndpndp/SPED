@@ -8,6 +8,7 @@ import { homeView } from './views/home.js';
 import { choiceSetup, choicePlay } from './views/choice.js';
 import { firstThenSetup, firstThenPlay } from './views/firstthen.js';
 import { scheduleSetup, schedulePlay } from './views/schedule.js';
+import { sequenceSetup, sequencePlay } from './views/sequence.js';
 import { talkSetup, talkPlay } from './views/talk.js';
 import { libraryView } from './views/library.js';
 import { printView } from './views/print.js';
@@ -21,6 +22,8 @@ const ROUTES = {
   'first-then/play': { view: firstThenPlay, child: true },
   'schedule': { title: 'Thời gian biểu', view: scheduleSetup },
   'schedule/play': { view: schedulePlay, child: true },
+  'sequence': { title: 'Chuỗi hoạt động', view: sequenceSetup },
+  'sequence/play': { view: sequencePlay, child: true },
   'sentence': { title: 'Thanh câu "Tôi muốn"', view: (r) => talkSetup(r, 'sentence') },
   'sentence/play': { view: (r) => talkPlay(r, 'sentence'), child: true },
   'ald': { title: 'Bảng từ giao tiếp', view: (r) => talkSetup(r, 'ald') },

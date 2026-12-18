@@ -329,6 +329,38 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
   width: min(90vw, 420px); min-height: 72px; font-size: 1.4rem;
 }
 
+/* Chuỗi hoạt động */
+.seq-chips { flex-wrap: wrap; overflow: visible; margin-bottom: 1rem; }
+.card.known { opacity: .55; }
+.seq-play { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2vh; padding: calc(1rem + var(--safe-top)) 4vw 1rem; min-height: 0; }
+.seq-head { text-align: center; display: flex; flex-direction: column; gap: .4rem; align-items: center; }
+.seq-title { font-size: clamp(1.2rem, 4.5vmin, 2rem); font-weight: 800; color: var(--primary); }
+.seq-progress { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
+.dot.done { background: #2e9e44; }
+.seq-one { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.seq-one .card.huge { --card: min(62vw, 46vh); width: min(68vw, 50vh); }
+.known-step .face-text { color: #4f6bd8; }
+.seq-all { flex: 1; width: 100%; display: flex; gap: 3vmin; overflow: auto; align-items: center; padding: 1rem .5rem; min-height: 0; }
+.seq-item { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: .3rem; transition: .3s; }
+.seq-item .card.big { --card: 24vmin; width: 28vmin; }
+.seq-item.done { opacity: .45; }
+.seq-item.now .card { box-shadow: 0 0 0 6px var(--primary-soft), 0 8px 24px rgb(0 0 0 / .15); transform: scale(1.06); }
+.seq-num { font-weight: 800; color: var(--muted); }
+.seq-item .check-mark { position: absolute; inset: 1.4rem 0 0; display: flex; align-items: center; justify-content: center; font-size: 18vmin; color: #2e9e44; font-weight: 800; pointer-events: none; }
+@media (orientation: portrait) {
+  .seq-play.all .seq-all { flex-direction: column; }
+  .seq-item .card.big { --card: min(18vh, 40vw); width: min(21vh, 46vw); }
+}
+.seq-reward-hint { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-weight: 600; }
+.seq-actions { display: flex; gap: .8rem; align-items: center; justify-content: center; width: 100%; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.seq-done { flex: 1; max-width: 420px; min-height: 72px; font-size: 1.4rem; }
+.seq-finish { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; text-align: center; width: 100%; }
+.seq-finish .card.huge { --card: min(50vw, 38vh); width: min(56vw, 42vh); }
+.seq-finish .choice-board { flex: none; padding: 2vmin; }
+.seq-cheer { font-size: clamp(2rem, 9vmin, 4rem); font-weight: 800; color: var(--primary); }
+.seq-cheer-text { font-size: clamp(1.8rem, 8vmin, 3.4rem); font-weight: 800; }
+.seq-sub { font-size: 1.3rem; margin: 0; color: var(--muted); font-weight: 600; }
+
 /* Thanh câu, bảng từ */
 .strip {
   display: flex; align-items: center; gap: .6rem; padding: calc(.6rem + var(--safe-top)) 64px .6rem .8rem;
