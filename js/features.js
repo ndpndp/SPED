@@ -5,9 +5,9 @@
 export const FEATURES = {
   'choice': false,      // Bảng lựa chọn
   'first-then': true,   // Đầu tiên – Sau đó
-  'schedule': true,     // Thời gian biểu
+  'schedule': false,    // Thời gian biểu
   'calendar': false,    // Lịch tháng
-  'sequence': true,     // Chuỗi hoạt động
+  'sequence': false,    // Chuỗi hoạt động
   'story': false,       // Câu chuyện xã hội
   'sentence': false,    // Thanh câu "Tôi muốn"
   'concepts': true,     // Học khái niệm
