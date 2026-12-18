@@ -136,7 +136,8 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
 }
 
 // ---------- Chế độ cho cháu ----------
-// Ẩn thanh điều khiển, giữ nút góc 2 giây mới thoát (tránh cháu bấm nhầm).
+// Ẩn thanh điều khiển, giữ nút góc 1 giây mới thoát (tránh cháu bấm nhầm).
+const HOLD_MS = 1000;
 // Nút Quay lại / vuốt quay lại của máy không thoát được: mỗi lần bị lùi, thêm lại một bước lịch sử.
 function stayInChildMode() {
   if (document.body.classList.contains('child')) history.pushState({ aac: 'child' }, '', location.href);
@@ -150,14 +151,14 @@ export function enterChildMode(exitTo) {
   el.requestFullscreen?.().catch(() => {});
   const ring = h('span.hold-ring');
   let timer = null;
-  // Giữ 2 giây bằng ngón tay, chuột, hoặc giữ phím Enter / Space (cho người hỗ trợ dùng bàn phím)
+  // Giữ 1 giây bằng ngón tay, chuột, hoặc giữ phím Enter / Space (cho người hỗ trợ dùng bàn phím)
   const start = () => {
     if (timer) return;
     btn.classList.add('holding');
-    timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, 2000);
+    timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, HOLD_MS);
   };
   const btn = h('button.hold-exit', {
-    type: 'button', 'aria-label': 'Giữ 2 giây để thoát (giữ chạm, hoặc giữ phím Enter hay Space)',
+    type: 'button', 'aria-label': 'Giữ 1 giây để thoát (giữ chạm, hoặc giữ phím Enter hay Space)',
     onpointerdown: (e) => { e.preventDefault(); start(); },
     onpointerup: cancel, onpointerleave: cancel, onpointercancel: cancel,
     onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } },

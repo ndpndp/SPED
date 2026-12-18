@@ -53,7 +53,7 @@ export function lockSteps() {
       h('li', 'Bấm vào biểu tượng của app ở trên cùng, chọn ', h('b', 'Ghim'), '.'),
       h('li', 'Muốn thoát: giữ cùng lúc nút Quay lại và nút Tổng quan (hoặc vuốt lên và giữ).')));
   return [
-    h('p', 'Trong màn hình của bé, nút Quay lại của máy không thoát được. Người lớn giữ nút ⏏ ở góc trên bên phải ', h('b', '2 giây'), ' để thoát.'),
+    h('p', 'Trong màn hình của bé, nút Quay lại của máy không thoát được. Người lớn giữ nút ⏏ ở góc trên bên phải ', h('b', '1 giây'), ' để thoát.'),
     h('p', 'Để bé không mở sang ứng dụng khác, bật chức năng khoá có sẵn của máy:'),
     ...(isIOS ? [lockIOS] : isAndroid ? [lockAndroid] : [lockIOS, lockAndroid]),
   ];

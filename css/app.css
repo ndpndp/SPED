@@ -288,7 +288,7 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
 }
 .hold-exit:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 .hold-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--primary); clip-path: inset(100% 0 0 0); }
-.hold-exit.holding .hold-ring { animation: fill 2s linear forwards; }
+.hold-exit.holding .hold-ring { animation: fill 1s linear forwards; } /* khớp HOLD_MS trong js/ui.js */
 @keyframes fill { to { clip-path: inset(0 0 0 0); } }
 
 /* Bảng lựa chọn */

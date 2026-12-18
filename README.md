@@ -22,7 +22,7 @@ Chạy trên điện thoại, máy tính bảng và máy tính. Là trang web t�
 | In thẻ | In thẻ 3/4/5/7 cm để ép nhựa, dán velcro |
 | Cài đặt | Cỡ thẻ, chữ in hoa, giọng đọc, sao lưu/chuyển sang máy khác |
 
-**Chế độ của cháu:** khi bấm “Cho cháu dùng”, thanh điều khiển ẩn đi và nút Quay lại của máy không thoát được. Muốn thoát, **giữ nút ⏏ ở góc trên bên phải 2 giây**.
+**Chế độ của cháu:** khi bấm “Cho cháu dùng”, thanh điều khiển ẩn đi và nút Quay lại của máy không thoát được. Muốn thoát, **giữ nút ⏏ ở góc trên bên phải 1 giây**.
 
 Lần đầu mở app có màn hình chào: nhập tên bé, nghe thử giọng đọc, hướng dẫn cài app.
 
