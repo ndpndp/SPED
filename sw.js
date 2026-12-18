@@ -1,5 +1,5 @@
 // Cho app chạy khi không có mạng. Đổi VERSION mỗi lần cập nhật để máy tải bản mới.
-const VERSION = '20261218-1018';
+const VERSION = '20261218-1025';
 const CACHE = 'aac-lop-em-' + VERSION;
 const FILES = [
   './',
@@ -132,6 +132,7 @@ const FILES = [
   'img/cards/nuoc-uong.webp',
   'img/cards/o-nha.webp',
   'img/cards/phan-loai.webp',
+  'img/cards/qua-bong.webp',
   'img/cards/quan-ao.webp',
   'img/cards/ra-choi.webp',
   'img/cards/rua-tay.webp',
@@ -191,6 +192,7 @@ const FILES = [
   'js/views/calendar.js',
   'js/views/choice.js',
   'js/views/common.js',
+  'js/views/concepts.js',
   'js/views/firstthen.js',
   'js/views/guide.js',
   'js/views/home.js',

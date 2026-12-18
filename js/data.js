@@ -39,7 +39,7 @@ export const BUILTIN_CARDS = [
   img('may-theu', 'may thêu', 'hoc'),
 
   // Đồ chơi
-  img('chong-vong', 'chồng vòng', 'choi'), img('hop-hinh-khoi', 'ghép hình khối', 'choi'), img('lap-rap', 'lắp ráp', 'choi'),
+  img('qua-bong', 'quả bóng', 'choi'), img('chong-vong', 'chồng vòng', 'choi'), img('hop-hinh-khoi', 'ghép hình khối', 'choi'), img('lap-rap', 'lắp ráp', 'choi'),
   img('xo-hat', 'xỏ hạt', 'choi'), img('xep-khoi', 'xếp khối', 'choi'), img('khoi-mau', 'khối màu', 'choi'),
   img('xep-hinh', 'xếp hình', 'choi'), img('thu-bong', 'thú bông', 'choi'), img('xe-do-choi', 'xe đồ chơi', 'choi'),
   img('dong-vat', 'con vật', 'choi'), img('thoi-bong-bong', 'thổi bong bóng', 'choi'), img('thoi-coi', 'thổi còi', 'choi'),
@@ -169,6 +169,7 @@ export const DEFAULTS = {
     ],
   },
   calendar: { events: [], schoolDays: true },
+  concept: { concept: 'tren-duoi', step: 1 },
   print: { ids: ['toi-muon', 'xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi', 'banh-ngot', 'trai-cay', 'nuoc-uong'], size: 5, labels: true, border: true },
   ald: {
     ids: ['toi', 'muon', 'uong', 'an', 'nua', 'thich', 'nhai', 'ngon', 'khong', 'giup', 'khac', 'doi', 'xong', 'cai-gi', 'cua-toi', 'di', 'choi-tu', 'dung'],

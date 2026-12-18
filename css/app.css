@@ -432,6 +432,35 @@ textarea.input { resize: vertical; line-height: 1.45; font-size: 1.05rem; }
   .cal-mini { width: 26px; height: 26px; }
 }
 
+/* Học khái niệm */
+.cg-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; }
+.cg-opt { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem; border: 3px solid var(--line); border-radius: 16px; background: #fff; font-weight: 700; }
+.cg-opt img { width: 72px; height: 72px; object-fit: contain; }
+.cg-opt.on, .cg-step.on { border-color: var(--primary); background: var(--primary-soft); }
+.cg-steps { display: flex; flex-direction: column; gap: .5rem; }
+.cg-step { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; text-align: left; padding: .7rem .9rem; border: 3px solid var(--line); border-radius: 14px; background: #fff; }
+.cg-step span { color: var(--muted); }
+.cg-play { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: calc(1rem + var(--safe-top)) 4vw calc(1rem + env(safe-area-inset-bottom, 0px)); overflow: auto; }
+.cg-head { text-align: center; }
+.cg-title { font-size: clamp(1.2rem, 4.5vmin, 2rem); font-weight: 800; color: var(--primary); }
+.cg-sub { color: var(--muted); font-weight: 600; }
+.cg-stage { background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 1vmin; width: min(92vw, 70vh); display: flex; justify-content: center; }
+.cg-svg { width: 100%; height: auto; display: block; max-height: 42vh; }
+.cg-face { width: min(60vw, 36vh); aspect-ratio: 1; object-fit: contain; }
+.cg-q { font-size: clamp(1.25rem, 4.8vmin, 2.2rem); font-weight: 700; text-align: center; margin: 0; max-width: 28em; line-height: 1.35; cursor: pointer; }
+.cg-actions { display: flex; gap: 1rem; width: min(100%, 460px); }
+.cg-actions .btn { flex: 1; font-size: 1.5rem; min-height: 68px; }
+.cg-options { display: flex; gap: 4vmin; justify-content: center; width: 100%; }
+.cg-options .card.cg-answer { --card: min(26vmin, 34vw); width: min(30vmin, 38vw); }
+.cg-options.tiles .cg-tile { flex: 1; max-width: 46vh; background: #fff; border: 4px solid var(--line); border-radius: 22px; padding: 1vmin; position: relative; display: flex; justify-content: center; align-items: center; }
+.cg-options.tiles .cg-svg { max-height: 34vh; }
+.cg-options.tiles .cg-face { width: min(38vw, 30vh); }
+.cg-tile.right, .card.cg-answer.right { border-color: #2e9e44; box-shadow: 0 0 0 6px #c8ebcf; }
+.cg-tile.hint, .card.cg-answer.hint { animation: hint 1s ease-in-out 3; border-color: #f2b705; }
+@keyframes hint { 50% { transform: scale(1.06); box-shadow: 0 0 0 8px #fde9a6; } }
+.cg-tick { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18vmin; color: #2e9e44; font-weight: 800; pointer-events: none; text-shadow: 0 0 8px #fff; }
+@media (orientation: portrait) { .cg-options.tiles { flex-direction: column; align-items: center; } .cg-options.tiles .cg-tile { width: min(80vw, 46vh); flex: none; } }
+
 /* Thanh câu, bảng từ */
 .strip {
   display: flex; align-items: center; gap: .6rem; padding: calc(.6rem + var(--safe-top)) 64px .6rem .8rem;

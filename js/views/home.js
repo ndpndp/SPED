@@ -10,6 +10,7 @@ const TOOLS = [
   { href: '#/sequence', icon: '🪜', name: 'Chuỗi hoạt động', desc: 'Rửa tay, đánh răng, mặc đồ… làm theo từng bước.' },
   { href: '#/story', icon: '📖', name: 'Câu chuyện xã hội', desc: 'Truyện ngắn có hình: đi khám bệnh, lớp mới, chờ đến lượt…' },
   { href: '#/sentence', icon: '🙋', name: 'Thanh câu "Tôi muốn"', desc: 'Ghép thẻ thành câu và đọc to (PECS giai đoạn IV).' },
+  { href: '#/concepts', icon: '🧩', name: 'Học khái niệm', desc: 'Trên – dưới, trong – ngoài, to – nhỏ, nhiều – ít, vui – buồn.' },
   { href: '#/ald', icon: '🗣️', name: 'Bảng từ giao tiếp', desc: 'Các từ chính: muốn, nữa, giúp, không, xong…' },
 ];
 const TEACHER = [

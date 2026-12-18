@@ -11,6 +11,7 @@ import { scheduleSetup, schedulePlay } from './views/schedule.js';
 import { sequenceSetup, sequencePlay } from './views/sequence.js';
 import { storySetup, storyPlay } from './views/story.js';
 import { calendarSetup, calendarPlay } from './views/calendar.js';
+import { conceptSetup, conceptPlay } from './views/concepts.js';
 import { talkSetup, talkPlay } from './views/talk.js';
 import { libraryView } from './views/library.js';
 import { printView } from './views/print.js';
@@ -30,6 +31,8 @@ const ROUTES = {
   'story/play': { view: storyPlay, child: true },
   'calendar': { title: 'Lịch tháng', view: calendarSetup },
   'calendar/play': { view: calendarPlay, child: true },
+  'concepts': { title: 'Học khái niệm', view: conceptSetup },
+  'concepts/play': { view: conceptPlay, child: true },
   'sentence': { title: 'Thanh câu "Tôi muốn"', view: (r) => talkSetup(r, 'sentence') },
   'sentence/play': { view: (r) => talkPlay(r, 'sentence'), child: true },
   'ald': { title: 'Bảng từ giao tiếp', view: (r) => talkSetup(r, 'ald') },

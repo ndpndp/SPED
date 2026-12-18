@@ -2,7 +2,7 @@
 
 Tác giả hình: Sergio Palao. Nguồn: ARASAAC (https://arasaac.org). Giấy phép: CC BY-NC-SA 4.0. Chủ sở hữu: Chính phủ Aragón (Tây Ban Nha).
 
-Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Các hình này được chia sẻ lại theo cùng giấy phép CC BY-NC-SA, và không dùng cho mục đích thương mại.
+Hình được thu nhỏ và đổi sang định dạng WebP. Các hình này được chia sẻ lại theo cùng giấy phép CC BY-NC-SA, và không dùng cho mục đích thương mại.
 
 | Thẻ | Mã hình ARASAAC |
 |---|---|
@@ -128,6 +128,7 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | nuoc-uong | [4575](https://arasaac.org/pictograms/en/4575) |
 | o-nha | [34337](https://arasaac.org/pictograms/en/34337) |
 | phan-loai | [37361](https://arasaac.org/pictograms/en/37361) |
+| qua-bong | [3241](https://arasaac.org/pictograms/en/3241) |
 | quan-ao | [7233](https://arasaac.org/pictograms/en/7233) |
 | ra-choi | [27339](https://arasaac.org/pictograms/en/27339) |
 | rua-tay | [8977](https://arasaac.org/pictograms/en/8977) |
