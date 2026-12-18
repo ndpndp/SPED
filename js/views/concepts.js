@@ -3,7 +3,7 @@
 import { h, cardEl, enterChildMode } from '../ui.js';
 import { getTool, setTool, cardById } from '../store.js';
 import { speakText, stop } from '../speech.js';
-import { tipBox, playBar } from './common.js';
+import { tipBox, playBar, stepTitle } from './common.js';
 
 const OBJECTS = [
   { id: 'qua-bong', n: 'quả bóng' }, { id: 'thu-bong', n: 'con gấu bông' },
@@ -121,11 +121,11 @@ export function conceptSetup(root) {
   function draw() {
     root.replaceChildren(
       h('p.lead', 'Khái niệm là những từ chỉ vị trí, kích thước, số lượng, cảm xúc. Chọn một cặp khái niệm, rồi chọn bước học.'),
-      h('h2.section', '1. Chọn khái niệm'),
+      stepTitle(1, 'Chọn khái niệm muốn dạy'),
       h('div.cg-pick', CONCEPTS.map((c) => h('button.cg-opt', {
         type: 'button', class: st.concept === c.id ? 'on' : '', onclick: () => { st.concept = c.id; save(); draw(); },
       }, h('img', { src: `img/cards/${c.icon}.webp`, alt: '' }), h('span', c.name)))),
-      h('h2.section', '2. Chọn bước'),
+      stepTitle(2, 'Chọn bước học', 'Bắt đầu từ Bước 1. Bé làm tốt rồi mới sang bước sau.'),
       h('div.cg-steps', STEPS.map((p) => h('button.cg-step', {
         type: 'button', class: st.step === p.n ? 'on' : '', onclick: () => { st.step = p.n; save(); draw(); },
       }, h('b', `Bước ${p.n}: ${p.name}`), h('span', p.desc)))),
@@ -136,6 +136,7 @@ export function conceptSetup(root) {
         'Dùng khái niệm trong lúc sinh hoạt hằng ngày: “Ồ, chai nước ở trên bàn”, rồi hỏi “Chai nước ở đâu?”.',
         'Khi bé chọn sai, app không nói “sai rồi” mà chỉ cho bé hình đúng, rồi để bé chọn lại.',
       ]),
+      stepTitle(3, 'Bấm nút xanh “Cho cháu dùng” ở cuối màn hình'),
       playBar('#/concepts/play'),
     );
   }

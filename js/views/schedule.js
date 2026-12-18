@@ -1,7 +1,7 @@
 import { h, cardEl, enterChildMode, toast } from '../ui.js';
 import { getTool, setTool } from '../store.js';
 import { speakCard, speakText } from '../speech.js';
-import { cardListEditor, tipBox, playBar } from './common.js';
+import { cardListEditor, tipBox, playBar, stepTitle } from './common.js';
 
 export function scheduleSetup(root) {
   const st = getTool('schedule');
@@ -28,7 +28,7 @@ export function scheduleSetup(root) {
   }
 
   root.append(
-    h('p.lead', 'Xếp các hoạt động trong ngày theo thứ tự.'),
+    stepTitle(1, 'Xếp các hoạt động trong ngày theo thứ tự', 'Bấm “＋ Thêm thẻ”. Chạm vào một thẻ để đổi chỗ hoặc bỏ.'),
     cardListEditor({
       ids: st.ids, title: 'Chọn hoạt động trong ngày',
       onChange: () => { st.done = []; st.cancelled = []; save(); drawToday(); },

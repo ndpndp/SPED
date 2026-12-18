@@ -117,7 +117,7 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
         });
       }));
       if (!list.length) grid.append(h('p.muted', 'Không có thẻ nào.'));
-      count.textContent = multi ? `Xong (${chosen.length})` : '';
+      count.textContent = multi ? `✓ Xong (${chosen.length})` : '';
     }
     // Ghi nhận lựa chọn trước khi đóng (đóng hộp sẽ gọi onClose → resolve(null), lúc đó không còn tác dụng)
     const done = (val) => { resolve(val); m.close(); };
@@ -126,7 +126,11 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
         h('h2', title),
         h('button.btn.ghost', { onclick: () => done(null) }, 'Huỷ'),
         multi && h('button.btn.primary', { onclick: () => done(chosen) }, count)),
-      h('div.picker-tools', search, chips),
+      h('div.picker-tools',
+        h('p.picker-hint', multi
+          ? 'Chạm vào thẻ để chọn, chạm lần nữa để bỏ chọn. Chọn xong bấm “✓ Xong”.'
+          : 'Chạm vào một thẻ để chọn.'),
+        search, chips),
       grid,
     ), { onClose: () => resolve(null) });
     m.box.classList.add('full');
@@ -155,7 +159,7 @@ export function enterChildMode(exitTo) {
   const start = () => {
     if (timer) return;
     btn.classList.add('holding');
-    timer = setTimeout(() => { leaveChildMode(); location.hash = exitTo; }, HOLD_MS);
+    timer = setTimeout(() => { timer = null; leaveChildMode(); location.hash = exitTo; }, HOLD_MS);
   };
   const btn = h('button.hold-exit', {
     type: 'button', 'aria-label': 'Giữ 1 giây để thoát (giữ chạm, hoặc giữ phím Enter hay Space)',
@@ -167,7 +171,11 @@ export function enterChildMode(exitTo) {
     onclick: (e) => e.preventDefault(),
     oncontextmenu: (e) => e.preventDefault(),
   }, ring, '⏏');
-  function cancel() { clearTimeout(timer); timer = null; btn.classList.remove('holding'); }
+  let hinted = 0;
+  function cancel() {
+    if (timer && Date.now() - hinted > 4000) { hinted = Date.now(); toast('Người lớn: giữ nút ⏏ khoảng 1 giây để thoát'); }
+    clearTimeout(timer); timer = null; btn.classList.remove('holding');
+  }
   return btn;
 }
 export function leaveChildMode() {

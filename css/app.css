@@ -1,14 +1,16 @@
-/* AAC Lớp Em – giao diện yên tĩnh, nút to, ít chi tiết thừa */
+/* AAC Lớp Em – giao diện yên tĩnh, chữ to, tương phản rõ, nút có chữ.
+   Dành cả cho người lớn ít rành công nghệ: mỗi nút đều nói rõ nó làm gì. */
 :root {
-  --bg: #f6f3ee;
+  --bg: #f5f2ec;
   --surface: #ffffff;
-  --ink: #23303a;
-  --muted: #66727c;
-  --line: #e2ddd4;
-  --primary: #2a6f77;
+  --ink: #17212b;
+  --muted: #46525d;
+  --line: #cfc7ba;
+  --primary: #1f6872;
   --primary-ink: #ffffff;
-  --primary-soft: #dcecee;
-  --danger: #c0392b;
+  --primary-soft: #d7ebee;
+  --danger: #b3261e;
+  --focus: #f2b705;
   --radius: 16px;
   --card: 128px;
   --label: 1rem;
@@ -23,6 +25,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
+html { font-size: 17px; }
+@media (min-width: 900px) { html { font-size: 18px; } }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
 body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -40,15 +45,23 @@ a { color: var(--primary); }
   box-shadow: 0 2px 8px rgb(0 0 0 / .12);
 }
 .topbar[hidden] { display: none; }
-.topbar h1 { font-size: 1.15rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar h1 { font-size: 1.2rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .topbar .brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.25rem; }
 .topbar .back {
-  color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap;
-  padding: .45rem .8rem; border-radius: 999px; background: rgb(255 255 255 / .16);
+  color: inherit; text-decoration: none; font-weight: 700; white-space: nowrap;
+  padding: .55rem .9rem; border-radius: 999px; background: rgb(255 255 255 / .18); border: 2px solid rgb(255 255 255 / .55);
+  min-height: 44px; display: inline-flex; align-items: center;
 }
-.view { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 6rem; }
-.lead { font-size: 1.08rem; margin: .2rem 0 1rem; }
-.section { font-size: 1.05rem; margin: 1.4rem 0 .6rem; color: var(--muted); font-weight: 650; }
+.view { max-width: 1100px; margin: 0 auto; padding: 1rem 1rem 9rem; }
+.lead { font-size: 1.1rem; margin: .2rem 0 1rem; line-height: 1.5; }
+.section { font-size: 1.15rem; margin: 1.6rem 0 .7rem; color: var(--ink); font-weight: 750; padding-left: .6rem; border-left: 5px solid var(--primary); }
+/* Tiêu đề từng bước: số tròn + việc cần làm */
+.step-title { display: flex; align-items: flex-start; gap: .7rem; margin: 1.4rem 0 .7rem; }
+.step-title:first-child { margin-top: .3rem; }
+.step-num { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step-text { display: flex; flex-direction: column; gap: .15rem; padding-top: .15rem; }
+.step-text b { font-size: 1.15rem; }
+.step-text span { color: var(--muted); }
 .foot { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
 .foot.credit { margin-top: .4rem; font-size: .82rem; }
 .print-credit { flex-basis: 100%; margin: 2mm 0 0; font-size: 7pt; color: #777; }
@@ -58,13 +71,18 @@ a { color: var(--primary); }
 .tile {
   display: flex; gap: 1rem; align-items: center; text-decoration: none; color: var(--ink);
   background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1rem;
-  border: 2px solid var(--line); min-height: 92px;
+  border: 2px solid var(--line); min-height: 96px; box-shadow: 0 1px 2px rgb(0 0 0 / .06);
 }
+.tile-go { margin-left: auto; flex: none; font-size: 1.8rem; color: var(--primary); font-weight: 700; line-height: 1; }
+.home-hello { font-size: 1.35rem; margin: .4rem 0 .3rem; }
+.home-steps { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin: 0 0 1rem; padding: 0; list-style: none; color: var(--muted); }
+.home-steps li { display: flex; align-items: center; gap: .35rem; }
+.home-steps b { display: inline-flex; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--primary-soft); color: var(--primary); align-items: center; justify-content: center; font-size: .9rem; }
 .tile:active { transform: scale(.98); }
 .tile-icon { font-size: 2.4rem; line-height: 1; width: 3rem; text-align: center; }
 .tile-text { display: flex; flex-direction: column; gap: .2rem; }
-.tile-text strong { font-size: 1.15rem; }
-.tile-text span { color: var(--muted); font-size: .95rem; }
+.tile-text strong { font-size: 1.2rem; }
+.tile-text span { color: var(--muted); font-size: 1rem; line-height: 1.4; }
 .tiles.small .tile { min-height: 76px; padding: .8rem 1rem; }
 .tiles.small .tile-icon { font-size: 1.9rem; }
 
@@ -102,11 +120,11 @@ a { color: var(--primary); }
 /* ---------- Nút ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  min-height: 46px; padding: .55rem 1.05rem; border-radius: 12px;
-  border: 2px solid var(--line); background: var(--surface); font-weight: 600; text-decoration: none; color: var(--ink);
+  min-height: 50px; padding: .6rem 1.1rem; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--surface); font-weight: 700; text-decoration: none; color: var(--ink);
 }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
-.btn.danger { color: var(--danger); border-color: #efc4bf; }
+.btn.danger { color: var(--danger); border-color: #e3a49f; }
 .btn.ghost { background: transparent; border-color: transparent; }
 .btn.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 .btn.big { min-height: 60px; font-size: 1.2rem; padding: .7rem 1.6rem; border-radius: 16px; }
@@ -181,6 +199,18 @@ button.card:active { transform: scale(.96); }
 @media (max-width: 560px) { .lib-grid { --card: 96px; } }
 .edit-item { display: flex; flex-direction: column; gap: .35rem; }
 .edit-actions { display: flex; justify-content: space-between; gap: .25rem; }
+.edit-btn { width: 100%; min-height: 40px; padding: .3rem .4rem; font-size: .85rem; border-radius: 10px; }
+.card .badge.order { left: -8px; right: auto; background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+.add-card .label { font-weight: 700; color: var(--primary); }
+.add-card { border-color: var(--primary); --cat: var(--primary); }
+/* Bảng lựa chọn cho một thẻ */
+.sheet { display: flex; flex-direction: column; gap: .6rem; }
+.sheet-head { display: flex; gap: .9rem; align-items: center; margin-bottom: .3rem; }
+.sheet-head > div { display: flex; flex-direction: column; gap: .2rem; }
+.sheet-head b { font-size: 1.25rem; }
+.card.sheet-card { --card: 84px; width: 96px; flex: none; }
+.sheet-btn { width: 100%; justify-content: flex-start; min-height: 56px; font-size: 1.1rem; padding-left: 1.1rem; }
+.sheet-btn:disabled { opacity: .4; }
 .mini-grid { --card: 92px; }
 :root[data-size="l"] .mini-grid { --card: 110px; }
 .options { margin: 1rem 0; display: flex; flex-direction: column; gap: .7rem; }
@@ -188,17 +218,20 @@ button.card:active { transform: scale(.96); }
 .seg > span { font-weight: 600; margin-right: .3rem; }
 .toggle { display: flex; align-items: flex-start; gap: .8rem; cursor: pointer; padding: .3rem 0; }
 .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.toggle-ui {
+.toggle-ui { border: 2px solid #b5ada0;
   flex: none; width: 52px; height: 30px; border-radius: 999px; background: #cfc9bf; position: relative; transition: background .2s;
 }
 .toggle-ui::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+  content: ""; position: absolute; top: 1px; left: 1px; width: 24px; height: 24px; border-radius: 50%;
   background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgb(0 0 0 / .25);
 }
-.toggle input:checked + .toggle-ui { background: var(--primary); }
+.toggle input:checked + .toggle-ui { background: var(--primary); border-color: var(--primary); }
 .toggle input:checked + .toggle-ui::after { transform: translateX(22px); }
 .toggle input:focus-visible + .toggle-ui { outline: 3px solid #f2b705; outline-offset: 2px; }
-.toggle-text { display: flex; flex-direction: column; font-weight: 600; padding-top: 3px; }
+.toggle-text { display: flex; flex-direction: column; font-weight: 650; padding-top: 3px; }
+.toggle-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.toggle-state { font-size: .8rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; background: #ece7de; color: var(--muted); }
+.toggle-state.on { background: var(--primary-soft); color: var(--primary); }
 .toggle-text small { font-weight: 400; color: var(--muted); margin-top: .15rem; }
 .tips { background: #fffaf0; border: 1px solid #efe2c4; border-radius: 14px; padding: .7rem 1rem; margin: 1.2rem 0; }
 .tips summary { font-weight: 650; cursor: pointer; }
@@ -252,10 +285,11 @@ body.modal-open { overflow: hidden; }
   .edit-actions { gap: 3px; }
   .lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .mini-grid { --card: 70px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
-  .view { padding: .8rem .8rem 6.5rem; }
+  .view { padding: .8rem .8rem 9rem; }
   .lead { font-size: 1rem; }
   .tips { padding: .6rem .8rem; }
 }
+.picker-hint { margin: 0; color: var(--muted); font-size: .95rem; }
 .search { min-height: 46px; border: 2px solid var(--line); border-radius: 12px; padding: .5rem .9rem; background: #fff; }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chip {
@@ -320,6 +354,7 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
 /* Đầu tiên – Sau đó */
 .ft-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 520px; }
 .ft-slot { display: flex; flex-direction: column; gap: .5rem; align-items: stretch; text-align: center; }
+.ft-slot .edit-btn { font-size: .95rem; }
 .ft-title { font-weight: 800; letter-spacing: .04em; font-size: 1.15rem; color: var(--primary); text-align: center; }
 .ft-play { flex: 1; display: flex; align-items: center; justify-content: center; gap: 3vmin; padding: 6vmin 4vmin; }
 .ft-panel {

@@ -1,21 +1,23 @@
 import { h, cardEl, pickCards, enterChildMode } from '../ui.js';
 import { getTool, setTool } from '../store.js';
 import { speakCard, speakText } from '../speech.js';
-import { tipBox, playBar } from './common.js';
+import { tipBox, playBar, stepTitle } from './common.js';
 
 export function firstThenSetup(root) {
   const st = getTool('firstThen');
-  const slot = (key, title, hint) => h('div.ft-slot',
-    h('div.ft-title', title),
-    cardEl(st[key], {
-      onclick: async () => {
-        const r = await pickCards({ multi: false, title: `Chọn thẻ “${title}”` });
-        if (r) { st[key] = r[0]; setTool('firstThen', st); root.replaceChildren(); firstThenSetup(root); }
-      },
-    }),
-    h('small.muted', hint));
+  const slot = (key, title, hint) => {
+    const choose = async () => {
+      const r = await pickCards({ multi: false, title: `Chọn thẻ “${title}”` });
+      if (r) { st[key] = r[0]; setTool('firstThen', st); root.replaceChildren(); firstThenSetup(root); }
+    };
+    return h('div.ft-slot',
+      h('div.ft-title', title),
+      cardEl(st[key], { onclick: choose }),
+      h('button.btn.edit-btn', { type: 'button', onclick: choose }, '✎ Đổi thẻ'),
+      h('small.muted', hint));
+  };
   root.append(
-    h('p.lead', 'Chạm vào từng ô để đổi thẻ.'),
+    stepTitle(1, 'Chạm vào từng ô để chọn thẻ', 'Ô “Đầu tiên”: việc cần làm. Ô “Sau đó”: thứ bé thích.'),
     h('div.ft-setup',
       slot('first', 'ĐẦU TIÊN', 'Việc cô muốn cháu làm'),
       slot('then', 'SAU ĐÓ', 'Việc/đồ cháu thích')),
@@ -24,6 +26,7 @@ export function firstThenSetup(root) {
       'Nói ngắn gọn: “Đầu tiên mang giày, sau đó chơi banh”.',
       'Cháu làm xong việc đầu tiên thì cho ngay việc sau đó – đừng để cháu chờ.',
     ]),
+    stepTitle(2, 'Bấm nút xanh “Cho cháu dùng” ở cuối màn hình'),
     playBar('#/first-then/play'),
   );
 }

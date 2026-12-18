@@ -24,7 +24,8 @@ const TEACHER = [
 export function homeView(root) {
   const tile = (t) => h('a.tile', { href: t.href },
     h('span.tile-icon', t.icon),
-    h('span.tile-text', h('strong', t.name), h('span', t.desc)));
+    h('span.tile-text', h('strong', t.name), h('span', t.desc)),
+    h('span.tile-go', { 'aria-hidden': 'true' }, '›'));
   const s = getSettings();
   const DAY = 86400000;
   const needBackup = hasOwnData() && Date.now() - (s.lastBackup || 0) > 14 * DAY;
@@ -36,9 +37,14 @@ export function homeView(root) {
       h('b', '💾 ', s.lastBackup ? 'Đã hơn 2 tuần chưa sao lưu.' : 'Chưa sao lưu lần nào.'),
       h('span', 'Thẻ tự tạo và giọng ghi âm chỉ nằm trên máy này. Bấm để xuất tệp sao lưu.')),
     s.childName && h('p.child-name', '🧒 Bảng của bé ', h('b', s.childName)),
-    h('p.lead', 'Chọn công cụ, cô chuẩn bị thẻ rồi bấm ', h('b', '“Cho cháu dùng”'), '.'),
+    h('h2.home-hello', 'Hôm nay cô muốn dùng gì?'),
+    h('ol.home-steps',
+      h('li', h('b', '1'), 'Chọn một công cụ'),
+      h('li', h('b', '2'), 'Chuẩn bị thẻ'),
+      h('li', h('b', '3'), 'Bấm ', h('strong', '“Cho cháu dùng”'))),
+    h('h2.section', '🧒 Công cụ cho bé'),
     h('div.tiles', TOOLS.filter((t) => isOn(t.href)).map(tile)),
-    h('h2.section', 'Dành cho cô'),
+    h('h2.section', '👩‍🏫 Dành cho cô'),
     h('div.tiles.small', TEACHER.filter((t) => isOn(t.href)).map(tile)),
     h('p.foot', 'Dựa theo sổ tay “AAC cho lớp học” (nhóm PAAC, 2014). Dữ liệu chỉ lưu trên máy này.'),
     h('p.foot.credit', 'Hình: Sergio Palao, ', h('a', { href: 'https://arasaac.org', target: '_blank', rel: 'noopener' }, 'ARASAAC'),

@@ -1,14 +1,14 @@
 import { h, cardEl, enterChildMode } from '../ui.js';
 import { getTool, setTool } from '../store.js';
 import { speakCard } from '../speech.js';
-import { cardListEditor, tipBox, playBar, toggle, shuffle } from './common.js';
+import { cardListEditor, tipBox, playBar, toggle, shuffle, stepTitle } from './common.js';
 
 export function choiceSetup(root) {
   const st = getTool('choice');
   const save = () => setTool('choice', st);
   let bar = playBar('#/choice/play', st.ids.length < 1);
   root.append(
-    h('p.lead', 'Chọn 2–6 thứ cháu có thể chọn lúc này. Bắt đầu với 2 hình, cháu quen rồi mới tăng dần.'),
+    stepTitle(1, 'Chọn 2–6 thứ bé có thể chọn lúc này', 'Bắt đầu với 2 hình, bé quen rồi mới tăng dần.'),
     cardListEditor({ ids: st.ids, max: 6, title: 'Chọn thẻ cho bảng lựa chọn', onChange: () => { save(); refresh(); } }),
     h('div.options',
       toggle('Thêm một hình trắng', st.blank, (v) => { st.blank = v; save(); },

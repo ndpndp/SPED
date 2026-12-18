@@ -2,7 +2,7 @@
 import { h, cardEl, enterChildMode } from '../ui.js';
 import { getTool, setTool } from '../store.js';
 import { speakCard, speakSequence } from '../speech.js';
-import { cardListEditor, tipBox, playBar, toggle } from './common.js';
+import { cardListEditor, tipBox, playBar, toggle, stepTitle } from './common.js';
 import { isOn } from '../features.js';
 
 const STARTERS = ['toi-muon', 'toi-co', 'toi-thay'];
@@ -18,7 +18,7 @@ export function talkSetup(root, mode) {
       ? 'Cháu chạm thẻ để ghép thành câu, rồi chạm “Đọc” để app đọc to cả câu.'
       : 'Bảng gồm những từ dùng được trong nhiều tình huống. Cháu (hoặc cô) chạm vào từ để nói.'),
     isSentence && h('div.options',
-      h('h2.section', 'Thẻ mở đầu câu'),
+      stepTitle(1, 'Chọn thẻ mở đầu câu', 'Chạm để bật / tắt từng thẻ.'),
       h('div.grid.mini-grid', STARTERS.map((id) => cardEl(id, {
         class: st.starters.includes(id) ? 'picked' : 'off',
         badge: st.starters.includes(id) ? h('span.badge', '✓') : null,
@@ -30,7 +30,8 @@ export function talkSetup(root, mode) {
       toggle('Tự đặt sẵn thẻ mở đầu', st.autoStarter, (v) => { st.autoStarter = v; save(); },
         'Bật khi cháu mới học. Tắt khi cháu đã tự đặt “Tôi muốn” vào thanh câu.'),
     ),
-    h('h2.section', isSentence ? 'Thẻ để ghép câu' : 'Các từ trên bảng'),
+    stepTitle(isSentence ? 2 : 1, isSentence ? 'Chọn thẻ để ghép câu' : 'Chọn các từ cho bảng',
+      'Bấm “＋ Thêm thẻ” để chọn. Chạm vào một thẻ để đổi chỗ hoặc bỏ.'),
     cardListEditor({ ids: st.ids, max: isSentence ? 24 : 30, title: 'Chọn thẻ', onChange: save }),
     tipBox('Mẹo từ sổ tay', isSentence ? [
       'Không gợi ý bằng lời (không hỏi “Con muốn gì?”).',
@@ -45,6 +46,7 @@ export function talkSetup(root, mode) {
       'Cháu chưa tự chỉ được: cầm tay cháu chỉ vào hình, rồi đáp ứng ngay.',
       'Bắt đầu với 4 từ, tăng dần.',
     ]),
+    stepTitle(isSentence ? 3 : 2, 'Bấm nút xanh “Cho cháu dùng” ở cuối màn hình'),
     playBar(`#/${mode}/play`),
   ].filter(Boolean));
 }
