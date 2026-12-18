@@ -30,7 +30,7 @@ Lần đầu mở app có màn hình chào: nhập tên bé, nghe thử giọng 
 
 Tệp [js/features.js](js/features.js) quyết định công cụ nào hiện trên giao diện (`true` = hiện, `false` = ẩn). Công cụ bị ẩn không hiện ở trang chính, và ai gõ thẳng địa chỉ cũng được đưa về trang chính. Code vẫn nằm trong repository, chỉ ẩn khỏi giao diện.
 
-Hiện đang ẩn: Bảng lựa chọn, Thời gian biểu, Lịch tháng, Chuỗi hoạt động, Câu chuyện xã hội, Thanh câu “Tôi muốn”, In thẻ, Hướng dẫn. Muốn mở lại: đổi `false` thành `true`, chạy `python tools/build-sw.py`, commit rồi Push origin. Máy đã cài sẽ tự có tính năng ở lần mở app kế tiếp; dữ liệu đã tạo không bị ảnh hưởng.
+Hiện đang ẩn: Bảng lựa chọn, Thời gian biểu, Lịch tháng, Chuỗi hoạt động, Câu chuyện xã hội, Thanh câu “Tôi muốn”, Thư viện thẻ, In thẻ, Hướng dẫn. Muốn mở lại: đổi `false` thành `true`, chạy `python tools/build-sw.py`, commit rồi Push origin. Máy đã cài sẽ tự có tính năng ở lần mở app kế tiếp; dữ liệu đã tạo không bị ảnh hưởng.
 
 ## Dữ liệu và quyền riêng tư
 

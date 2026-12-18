@@ -17,7 +17,9 @@ export function settingsView(root) {
       vs.length
         ? h('select.input', { onchange: (e) => setSettings({ voiceURI: e.target.value }) },
           vs.map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === s.voiceURI }, v.name)))
-        : h('p.warn', 'Máy này chưa có giọng đọc tiếng Việt. Cô có thể ghi âm giọng mình cho từng thẻ ở “Thư viện thẻ”, hoặc cài giọng tiếng Việt trong cài đặt của máy (Android: Chuyển văn bản thành giọng nói; iPhone/iPad: Trợ năng › Nội dung được đọc › Giọng nói).'),
+        : h('p.warn', 'Máy này chưa có giọng đọc tiếng Việt. '
+          + (isOn('library') ? 'Cô có thể ghi âm giọng mình cho từng thẻ ở “Thư viện thẻ”, hoặc cài' : 'Hãy cài')
+          + ' giọng tiếng Việt trong cài đặt của máy (Android: Chuyển văn bản thành giọng nói; iPhone/iPad: Trợ năng › Nội dung được đọc › Giọng nói).'),
     );
   }
   onVoicesReady(drawVoices);
@@ -61,7 +63,7 @@ export function settingsView(root) {
     h('section.panel',
       h('h2', 'Giọng đọc'),
       toggle('Đọc to khi chạm thẻ', s.speak, (v) => setSettings({ speak: v })),
-      toggle('Ưu tiên giọng cô đã ghi âm', s.preferRecording, (v) => setSettings({ preferRecording: v })),
+      isOn('library') && toggle('Ưu tiên giọng cô đã ghi âm', s.preferRecording, (v) => setSettings({ preferRecording: v })),
       voiceBox,
       h('label.field', h('span', 'Tốc độ đọc ', rateOut),
         h('input', { type: 'range', min: 0.5, max: 1.3, step: 0.05, value: s.rate, oninput: (e) => {

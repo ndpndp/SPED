@@ -29,7 +29,9 @@ export function welcomeView(root) {
       const voiceNote = h('div');
       const drawNote = () => voiceNote.replaceChildren(viVoices().length
         ? h('p.muted', 'Máy có giọng đọc tiếng Việt. Có thể chỉnh tốc độ ở mục Cài đặt.')
-        : h('p.warn', 'Máy này chưa có giọng đọc tiếng Việt. Có thể ghi âm giọng người lớn cho từng thẻ ở mục “Thư viện thẻ”, hoặc cài giọng tiếng Việt trong phần cài đặt của máy.'));
+        : h('p.warn', 'Máy này chưa có giọng đọc tiếng Việt. '
+          + (isOn('library') ? 'Có thể ghi âm giọng người lớn cho từng thẻ ở mục “Thư viện thẻ”, hoặc cài' : 'Hãy cài')
+          + ' giọng tiếng Việt trong phần cài đặt của máy.'));
       onVoicesReady(drawNote);
       drawNote();
       return [
