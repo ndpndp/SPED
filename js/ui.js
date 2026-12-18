@@ -74,8 +74,8 @@ export function confirmBox(text, okText = 'Đồng ý') {
     const m = modal(h('div.confirm',
       h('p', text),
       h('div.row.end',
-        h('button.btn', { onclick: () => { m.close(); resolve(false); } }, 'Thôi'),
-        h('button.btn.primary', { onclick: () => { m.close(); resolve(true); } }, okText)),
+        h('button.btn', { onclick: () => { resolve(false); m.close(); } }, 'Thôi'),
+        h('button.btn.primary', { onclick: () => { resolve(true); m.close(); } }, okText)),
     ), { onClose: () => resolve(false) });
   });
 }
@@ -113,7 +113,8 @@ export function pickCards({ selected = [], multi = true, max = 99, title = 'Ch�
       if (!list.length) grid.append(h('p.muted', 'Không có thẻ nào.'));
       count.textContent = multi ? `Xong (${chosen.length})` : '';
     }
-    const done = (val) => { m.close(); resolve(val); };
+    // Ghi nhận lựa chọn trước khi đóng (đóng hộp sẽ gọi onClose → resolve(null), lúc đó không còn tác dụng)
+    const done = (val) => { resolve(val); m.close(); };
     const m = modal(h('div.picker',
       h('div.picker-head',
         h('h2', title),
