@@ -24,7 +24,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
 body { min-height: 100dvh; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 h1, h2 { margin: 0; line-height: 1.25; }
 a { color: var(--primary); }
@@ -360,6 +360,25 @@ body.child .view { max-width: none; padding: 0; height: 100dvh; display: flex; f
 .seq-cheer { font-size: clamp(2rem, 9vmin, 4rem); font-weight: 800; color: var(--primary); }
 .seq-cheer-text { font-size: clamp(1.8rem, 8vmin, 3.4rem); font-weight: 800; }
 .seq-sub { font-size: 1.3rem; margin: 0; color: var(--muted); font-weight: 600; }
+
+/* Câu chuyện xã hội */
+.story-page { border: 2px solid var(--line); border-radius: 14px; padding: .7rem; display: flex; flex-direction: column; gap: .5rem; background: #fffdf9; }
+.story-page-head { display: flex; align-items: center; gap: .3rem; }
+.story-page .edit-grid { --card: 92px; }
+textarea.input { resize: vertical; line-height: 1.45; font-size: 1.05rem; }
+.stype { display: flex; gap: .7rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-top: 1px solid #efe2c4; }
+.stype i { color: var(--muted); }
+.story-play { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh; padding: calc(1rem + var(--safe-top)) 5vw calc(1rem + env(safe-area-inset-bottom, 0px)); touch-action: pan-y; }
+.story-heading { font-size: clamp(1.3rem, 5vmin, 2.2rem); font-weight: 800; color: #c2185b; text-align: center; }
+.story-imgs { display: flex; gap: 4vmin; justify-content: center; }
+.story-imgs .card.big { --card: min(34vmin, 40vw); width: min(38vmin, 42vw); }
+.story-imgs[data-n="1"] .card.big { --card: min(46vmin, 62vw); width: min(50vmin, 66vw); }
+.story-line { font-size: clamp(1.3rem, 5vmin, 2.3rem); line-height: 1.45; text-align: center; max-width: 30em; margin: 0; font-weight: 600; cursor: pointer; }
+.story-nav { display: flex; gap: 1rem; width: min(100%, 520px); }
+.story-nav .btn { flex: 1; font-size: 1.6rem; min-height: 68px; }
+.story-nav .btn:disabled { opacity: .3; }
+.story-end { display: flex; flex-direction: column; align-items: center; gap: 2vh; text-align: center; }
+.story-end-title { font-size: 1.3rem; color: var(--muted); font-weight: 600; }
 
 /* Thanh câu, bảng từ */
 .strip {

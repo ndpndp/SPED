@@ -26,13 +26,14 @@ export const BUILTIN_CARDS = [
   img('xong', 'xong', 'tu'), img('dung', 'dừng', 'tu'), img('doi', 'đợi', 'tu'), img('an', 'ăn', 'tu'),
   img('uong', 'uống', 'tu'), img('nhai', 'nhai', 'tu'), img('ngon', 'ngon', 'tu'), img('di', 'đi', 'tu'),
   img('choi-tu', 'chơi', 'tu'), img('cai-gi', 'cái gì?', 'tu'), img('cua-toi', 'của tôi', 'tu'),
+  img('hoi', 'hỏi', 'tu'), img('luot', 'đến lượt', 'tu'), img('khen', 'khen', 'tu'),
   txt('va', 'và', 'và', 'tu'),
 
   // Học tập
   img('to-mau', 'tô màu', 'hoc'), img('ve', 'vẽ', 'hoc'), img('cat-giay', 'cắt giấy', 'hoc'),
   img('phan-loai', 'phân loại', 'hoc'), img('viet', 'viết', 'hoc'), img('doc-sach', 'đọc sách', 'hoc'),
   img('hoc-toan', 'học toán', 'hoc'), img('hoc-so', 'học số', 'hoc'), img('hoc-chu', 'học chữ', 'hoc'),
-  img('mau-sac', 'màu sắc', 'hoc'), img('hinh-hoc', 'hình học', 'hoc'), img('doc-truyen', 'đọc truyện', 'hoc'),
+  img('mau-sac', 'màu sắc', 'hoc'), img('dem', 'đếm', 'hoc'), img('hinh-hoc', 'hình học', 'hoc'), img('doc-truyen', 'đọc truyện', 'hoc'),
   img('noi-chuyen', 'nói chuyện', 'hoc'), img('nghe-nhac', 'nghe nhạc', 'hoc'), img('ve-mau-nuoc', 'vẽ màu nước', 'hoc'),
   img('may-theu', 'may thêu', 'hoc'),
 
@@ -68,13 +69,15 @@ export const BUILTIN_CARDS = [
   // ở nhà
   img('thuc-day', 'thức dậy', 'sinhhoat'), img('mac-do', 'mặc đồ', 'sinhhoat'), img('an-toi', 'ăn tối', 'sinhhoat'),
   img('xem-tv', 'xem tivi', 'sinhhoat'), img('di-ngu', 'đi ngủ', 'sinhhoat'),
+  img('cat-toc', 'cắt tóc', 'sinhhoat'), img('keo-luoc', 'kéo và lược', 'sinhhoat'), img('guong', 'soi gương', 'sinhhoat'),
+  img('kham-benh', 'khám bệnh', 'sinhhoat'),
 
   // Người thân, nơi chốn (nên thay bằng ảnh chụp người thật trong nhà ở mục Thư viện thẻ)
   img('nguoi-ba', 'ba', 'nguoithan'), img('nguoi-me', 'mẹ', 'nguoithan'), img('nguoi-ong', 'ông', 'nguoithan'),
   img('nguoi-ba-gia', 'bà', 'nguoithan'), img('nguoi-anh', 'anh', 'nguoithan'), img('nguoi-chi', 'chị', 'nguoithan'),
   img('em-be', 'em bé', 'nguoithan'), img('co-giao', 'cô giáo', 'nguoithan'), img('ban-be', 'bạn bè', 'nguoithan'),
   img('truong-hoc', 'trường học', 'nguoithan'), img('sieu-thi', 'siêu thị', 'nguoithan'),
-  img('cong-vien', 'công viên', 'nguoithan'), img('bac-si', 'bác sĩ', 'nguoithan'),
+  img('cong-vien', 'công viên', 'nguoithan'), img('bac-si', 'bác sĩ', 'nguoithan'), img('tiem-toc', 'tiệm cắt tóc', 'nguoithan'),
 
   // Các bước nhỏ (dùng cho chuỗi hoạt động)
   img('mo-voi', 'mở vòi nước', 'buoc'), img('lam-uot-tay', 'làm ướt tay', 'buoc'), img('xoa-xa-phong', 'lấy xà phòng', 'buoc'),
@@ -83,12 +86,13 @@ export const BUILTIN_CARDS = [
   img('lau-mieng', 'lau miệng', 'buoc'), img('mac-quan-lot', 'mặc quần lót', 'buoc'), img('mac-quan', 'mặc quần', 'buoc'),
   img('mac-ao', 'mặc áo', 'buoc'), img('mang-vo', 'mang vớ', 'buoc'), img('keo-quan-xuong', 'kéo quần xuống', 'buoc'),
   img('ngoi-bon-cau', 'ngồi bồn cầu', 'buoc'), img('lau-giay', 'lau bằng giấy', 'buoc'), img('xa-bon-cau', 'xả nước bồn cầu', 'buoc'),
-  img('keo-quan-len', 'kéo quần lên', 'buoc'),
+  img('keo-quan-len', 'kéo quần lên', 'buoc'), img('ha-mieng', 'há miệng', 'buoc'),
 
   // Cảm xúc
   img('vui', 'vui', 'camxuc'), img('buon', 'buồn', 'camxuc'), img('gian', 'giận', 'camxuc'), img('so', 'sợ', 'camxuc'),
   img('met', 'mệt', 'camxuc'), img('dau', 'đau', 'camxuc'), img('ngac-nhien', 'ngạc nhiên', 'camxuc'),
-  img('buon-ngu', 'buồn ngủ', 'camxuc'),
+  img('buon-ngu', 'buồn ngủ', 'camxuc'), img('lo-lang', 'lo lắng', 'camxuc'),
+  img('hit-tho', 'hít thở sâu', 'camxuc'), img('binh-tinh', 'bình tĩnh lại', 'camxuc'),
 
   // Màu, số, vị trí, tính chất
   sw('do', 'màu đỏ', '#e53935'), sw('xanh-duong', 'màu xanh dương', '#1e63d8'), sw('xanh-la', 'màu xanh lá', '#2e9e44'),
@@ -122,6 +126,40 @@ export const DEFAULTS = {
       { id: 'danh-rang', name: 'Đánh răng', ids: ['lay-kem', 'danh-rang', 'suc-mieng', 'lau-mieng'], rewards: ['thu-bong', 'doc-truyen'], known: [] },
       { id: 'mac-do', name: 'Mặc đồ', ids: ['mac-quan-lot', 'mac-quan', 'mac-ao', 'mang-vo', 'mang-giay'], rewards: ['xich-du'], known: [] },
       { id: 've-sinh', name: 'Đi vệ sinh', ids: ['keo-quan-xuong', 'ngoi-bon-cau', 'lau-giay', 'keo-quan-len', 'xa-bon-cau', 'rua-tay'], rewards: [], known: [] },
+    ],
+  },
+  // Câu chuyện xã hội: {ten} được thay bằng tên bé (đặt ở Cài đặt)
+  story: {
+    current: 'lop-moi',
+    list: [
+      { id: 'lop-moi', title: 'Lớp học mới', pages: [
+        { ids: ['truong-hoc'], text: 'Tôi là {ten}. Hôm nay tôi đến lớp học mới.' },
+        { ids: ['co-giao', 'ban-be'], text: 'Ở lớp mới có cô giáo mới và các bạn mới. Lúc đầu tôi thấy lạ. Ai cũng thấy lạ khi đến chỗ mới.' },
+        { ids: ['lo-lang', 'hit-tho'], text: 'Khi tôi thấy lo, tôi hít thở thật sâu. Tôi có thể đưa thẻ “giúp” để nhờ cô.' },
+        { ids: ['ve', 'khen'], text: 'Cô giúp tôi học và chơi cùng các bạn. Khi tôi ngồi học, cô khen tôi.' },
+        { ids: ['vui'], text: 'Dần dần tôi quen lớp mới. Tôi thấy vui.' },
+      ] },
+      { id: 'cat-toc', title: 'Đi cắt tóc', pages: [
+        { ids: ['tiem-toc'], text: 'Tóc tôi dài rồi. Hôm nay tôi đi cắt tóc.' },
+        { ids: ['ngoi-yen'], text: 'Tôi ngồi lên ghế. Người cắt tóc quàng một tấm khăn quanh người tôi.' },
+        { ids: ['keo-luoc'], text: 'Người cắt tóc dùng lược và kéo. Kéo kêu lách cách, không đau.' },
+        { ids: ['cat-toc', 'dem'], text: 'Tôi cố gắng ngồi yên. Tôi có thể đếm từ 1 đến 10.' },
+        { ids: ['guong', 'khen'], text: 'Cắt xong rồi! Tôi soi gương. Mọi người khen tôi giỏi.' },
+      ] },
+      { id: 'bac-si', title: 'Đi khám bác sĩ', pages: [
+        { ids: ['bac-si'], text: 'Hôm nay tôi đi khám bác sĩ.' },
+        { ids: ['doi', 'doc-sach'], text: 'Tôi ngồi chờ đến lượt. Trong lúc chờ, tôi có thể xem sách.' },
+        { ids: ['kham-benh'], text: 'Bác sĩ nghe tim và xem bụng của tôi.' },
+        { ids: ['ha-mieng'], text: 'Bác sĩ bảo tôi há miệng thật to: “A…”. Tôi cố gắng ngồi yên.' },
+        { ids: ['xong', 've-nha'], text: 'Khám xong rồi! Tôi chào bác sĩ rồi về nhà.' },
+      ] },
+      { id: 'cho-luot', title: 'Chờ đến lượt', pages: [
+        { ids: ['choi', 'ban-be'], text: 'Tôi thích chơi cùng các bạn.' },
+        { ids: ['xich-du', 'doi'], text: 'Khi bạn đang chơi xích đu, tôi chờ đến lượt mình.' },
+        { ids: ['hoi', 'luot'], text: 'Tôi có thể hỏi: “Cho tôi chơi với”. Bạn chơi xong thì đến lượt tôi.' },
+        { ids: ['gian', 'binh-tinh'], text: 'Nếu tôi thấy giận vì phải chờ, tôi hít thở thật sâu cho bình tĩnh.' },
+        { ids: ['vui', 'ban-be'], text: 'Khi tôi biết chờ đến lượt, các bạn vui và tôi cũng vui.' },
+      ] },
     ],
   },
   print: { ids: ['toi-muon', 'xich-du', 'cau-tuot', 'thoi-bong-bong', 'xep-khoi', 'banh-ngot', 'trai-cay', 'nuoc-uong'], size: 5, labels: true, border: true },

@@ -15,6 +15,7 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | ban-be | [2255](https://arasaac.org/pictograms/en/2255) |
 | banh-mi | [2494](https://arasaac.org/pictograms/en/2494) |
 | banh-ngot | [2502](https://arasaac.org/pictograms/en/2502) |
+| binh-tinh | [32780](https://arasaac.org/pictograms/en/32780) |
 | boi | [24903](https://arasaac.org/pictograms/en/24903) |
 | bong-ro | [10166](https://arasaac.org/pictograms/en/10166) |
 | bop-bong | [11180](https://arasaac.org/pictograms/en/11180) |
@@ -22,6 +23,7 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | buon-ngu | [8513](https://arasaac.org/pictograms/en/8513) |
 | cai-gi | [22620](https://arasaac.org/pictograms/en/22620) |
 | cat-giay | [25379](https://arasaac.org/pictograms/en/25379) |
+| cat-toc | [27695](https://arasaac.org/pictograms/en/27695) |
 | cau-tuot | [37020](https://arasaac.org/pictograms/en/37020) |
 | cha-tay | [36910](https://arasaac.org/pictograms/en/36910) |
 | chao-co | [6009](https://arasaac.org/pictograms/en/6009) |
@@ -40,6 +42,7 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | dap-xe | [5517](https://arasaac.org/pictograms/en/5517) |
 | dat-set | [39524](https://arasaac.org/pictograms/en/39524) |
 | dau | [2367](https://arasaac.org/pictograms/en/2367) |
+| dem | [2714](https://arasaac.org/pictograms/en/2714) |
 | den-lop | [36473](https://arasaac.org/pictograms/en/36473) |
 | di | [31758](https://arasaac.org/pictograms/en/31758) |
 | di-bo | [3251](https://arasaac.org/pictograms/en/3251) |
@@ -55,17 +58,24 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | em-be | [2275](https://arasaac.org/pictograms/en/2275) |
 | gian | [2374](https://arasaac.org/pictograms/en/2374) |
 | giup | [32648](https://arasaac.org/pictograms/en/32648) |
+| guong | [2385](https://arasaac.org/pictograms/en/2385) |
+| ha-mieng | [2663](https://arasaac.org/pictograms/en/2663) |
 | hat | [32015](https://arasaac.org/pictograms/en/32015) |
 | hinh-hoc | [4651](https://arasaac.org/pictograms/en/4651) |
+| hit-tho | [34508](https://arasaac.org/pictograms/en/34508) |
 | hoc-chu | [34361](https://arasaac.org/pictograms/en/34361) |
 | hoc-so | [2879](https://arasaac.org/pictograms/en/2879) |
 | hoc-toan | [10260](https://arasaac.org/pictograms/en/10260) |
+| hoi | [9843](https://arasaac.org/pictograms/en/9843) |
 | hop-hinh-khoi | [8102](https://arasaac.org/pictograms/en/8102) |
 | it | [40005](https://arasaac.org/pictograms/en/40005) |
 | keo | [22182](https://arasaac.org/pictograms/en/22182) |
+| keo-luoc | [10308](https://arasaac.org/pictograms/en/10308) |
 | keo-quan-len | [10180](https://arasaac.org/pictograms/en/10180) |
 | keo-quan-xuong | [10143](https://arasaac.org/pictograms/en/10143) |
 | khac | [17054](https://arasaac.org/pictograms/en/17054) |
+| kham-benh | [20097](https://arasaac.org/pictograms/en/20097) |
+| khen | [4563](https://arasaac.org/pictograms/en/4563) |
 | khoa-voi | [37022](https://arasaac.org/pictograms/en/37022) |
 | khoi-mau | [4930](https://arasaac.org/pictograms/en/4930) |
 | khong | [5526](https://arasaac.org/pictograms/en/5526) |
@@ -77,6 +87,8 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | lau-tay | [2593](https://arasaac.org/pictograms/en/2593) |
 | lay-kem | [30087](https://arasaac.org/pictograms/en/30087) |
 | leo | [8226](https://arasaac.org/pictograms/en/8226) |
+| lo-lang | [30484](https://arasaac.org/pictograms/en/30484) |
+| luot | [7158](https://arasaac.org/pictograms/en/7158) |
 | mac-ao | [34021](https://arasaac.org/pictograms/en/34021) |
 | mac-do | [2781](https://arasaac.org/pictograms/en/2781) |
 | mac-quan | [10180](https://arasaac.org/pictograms/en/10180) |
@@ -128,6 +140,7 @@ Hình được thu nhỏ và đổi sang định dạng WebP, nền trắng. Cá
 | thoi-coi | [7250](https://arasaac.org/pictograms/en/7250) |
 | thu-bong | [4945](https://arasaac.org/pictograms/en/4945) |
 | thuc-day | [31857](https://arasaac.org/pictograms/en/31857) |
+| tiem-toc | [2849](https://arasaac.org/pictograms/en/2849) |
 | to | [4658](https://arasaac.org/pictograms/en/4658) |
 | to-mau | [2348](https://arasaac.org/pictograms/en/2348) |
 | toi | [2617](https://arasaac.org/pictograms/en/2617) |
